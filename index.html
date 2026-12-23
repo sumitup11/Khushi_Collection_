@@ -8,7 +8,8 @@
     <link rel="stylesheet" href="khushi.css">
 </head>
 
-<body>
+<body class="locked">
+<div id="store" hidden>
 
     <div class="top">✦ Free delivery on ₹999+ | Delivery in 2–3 days ✦</div>
 
@@ -23,6 +24,7 @@
         <a href="#gallery">Gallery</a>
         <a href="#about">About Us</a>
         <a href="#contact">Contact</a>
+        <a href="#account" id="accountLink">Login</a>
         <button id="theme" aria-label="Night mode on/off">🌙</button>
     </div>
 
@@ -57,7 +59,7 @@
                 <option value="1">Price Low to High</option>
                 <option value="-1">Price High to Low</option>
             </select>
-            <button id="saved" onclick="only=!only;render()">♡ Wishlist</button>
+            <button id="saved" onclick="toggleWishlist()">♡ Wishlist</button>
             <button id="bag" onclick="showBag()">🛍 Bag (0)</button>
         </nav>
         <p id="count"></p>
@@ -87,7 +89,7 @@
     </section>
 
     <dialog id="cart">
-        <button id="close" onclick="$('cart').close()">✕</button>
+        <button id="close" aria-label="Close bag" onclick="$('cart').close()">✕</button>
         <h2>Shopping Bag</h2>
         <div id="lines"></div>
         <p id="total"></p>
@@ -115,6 +117,33 @@
     <a class="whatsapp" href="https://wa.me/919368187066" target="_blank" rel="noopener">💬 WhatsApp</a>
 
     <script src="khushi.js"></script>
+</div>
+<dialog open id="account" aria-labelledby="accountTitle">
+    <div class="brand">Khushi Collection</div>
+    <button hidden id="dismiss" aria-label="Close">×</button>
+    <h2 id="accountTitle">Log in</h2>
+    <p id="notice" role="status">Checking your session…</p>
+    <form id="credentials" hidden>
+      <label hidden id="nameRow">Your name<input id="customer" maxlength="60" autocomplete="name"></label>
+      <label>Email<input type="email" id="mail" required autocomplete="username"></label>
+      <label>Password<input type="password" id="pass" required autocomplete="current-password"></label>
+      <button id="submitAuth">Log in</button>
+      <button id="switchMode" type="button">Create account</button>
+    </form>
+    <div id="member" hidden>
+      <p id="identity"></p>
+      <form id="profileForm">
+        <label>Display name<input id="nickname" required maxlength="60"></label>
+        <button>Save name</button>
+      </form>
+      <button id="exitAccount">Log out</button>
+    </div>
+</dialog>
+<script src="config.js"></script>
+<script src="firebase-app.js"></script>
+<script src="firebase-auth.js"></script>
+<script src="firestore.js"></script>
+<script src="account.js"></script>
 </body>
 
 </html>

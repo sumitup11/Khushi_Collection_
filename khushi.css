@@ -507,3 +507,23 @@ footer h2 {
         padding: 12px 15px
     }
 }
+
+#accountLink {max-width:160px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;border:1px solid #ffdc99}
+#account [hidden]{display:none!important}
+#account {text-align:left;overflow-wrap:anywhere}
+#account label {display:block;margin:14px 0}
+#account input {margin-top:6px}
+#account input:focus {outline:2px solid var(--price)}
+#account button {background:#59142e;color:#ffdc99;border:0;padding:12px 18px;border-radius:24px;cursor:pointer;margin:4px 0}
+#account #dismiss {float:right;padding:4px 10px;font-size:20px}
+#account #switchMode,#account #exitAccount {background:transparent;color:var(--price);text-decoration:underline}
+#notice {margin:12px 0;line-height:1.5}
+
+#store[hidden] { display:none!important }
+body.locked { display:grid; place-items:center; min-height:100dvh; padding:16px }
+.locked #account { position:static; width:min(420px,100%); max-height:none; padding:clamp(22px,5vw,36px); box-shadow:0 18px 60px #59142e24 }
+.brand { display:none }
+.locked .brand { display:block; text-align:center; font: bold clamp(24px,6vw,32px) Georgia,serif; border-bottom:1px solid var(--line); margin-bottom:24px; padding-bottom:20px }
+.locked #accountTitle { font-size:21px }
+.locked #credentials button { width:100% }
+.locked #credentials input { font-size:16px; padding:13px }
