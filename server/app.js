@@ -5,6 +5,7 @@ const path = require('node:path');
 const express = require('express');
 const { commerce, insist, field, sha } = require('./commerce');
 const { razorpay, mailer } = require('./services');
+const { products } = require('../catalog');
 const root = path.join(__dirname, '..');
 const random = () => crypto.randomBytes(32).toString('hex');
 const passwordHash = (password, salt) =>
@@ -259,6 +260,11 @@ async function createApp(db, config) {
   ]) {
     app.get('/' + file, (req, res) => res.sendFile(path.join(root, file)));
   }
+  for (const id of new Set([28405815, ...products.map((p) => p.pic)])) {
+    app.get('/images/' + id + '.jpg', (req, res) =>
+      res.sendFile(path.join(root, 'images', id + '.jpg'), { maxAge: '1d' }),
+    );
+  }
   app.get('/', (req, res) => res.sendFile(path.join(root, 'index.html')));
   // Only the isolated demo offers the copy page. Never walk the working directory.
   if (demo) {
@@ -269,8 +275,8 @@ async function createApp(db, config) {
         'index.html', 'khushi.css', 'khushi.js', 'catalog.js', 'order-ui.css', 'order-ui.js',
         'admin.html', 'admin.js', 'store-config.js', 'server/start.js', 'server/app.js',
         'server/commerce.js', 'server/services.js', 'server/demo.js', 'package.json', 'package-lock.json',
-        'firebase.json', 'firestore.rules', '.gitignore', '.gitattributes', 'README.md',
-        'tests/orders.test.js', 'tests/checkout.py', 'code.html'
+        'firebase.json', 'firestore.rules', '.gitignore', '.gitattributes', '_config.yml', 'README.md',
+        'tests/orders.test.js', 'tests/checkout.py', 'tests/pages.py', 'code.html'
       ];
       const contents = await Promise.all(names.map(async name=>[name,await readFile(path.join(root,name),'utf8')]));
       res.set('Cache-Control','no-store').json(Object.fromEntries(contents));

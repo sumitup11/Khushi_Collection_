@@ -344,7 +344,7 @@
       $('bagNote').textContent = 'Checkout offline. WhatsApp enquiries are available.';
     });
   }
-  if (!base && (location.protocol === 'file:' || location.hostname.endsWith('.github.io'))) return;
+  if (WHATSAPP_ONLY) return;
   if (location.hash === '#demo') {
     refresh()
       .then(() => {

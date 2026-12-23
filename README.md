@@ -1,8 +1,15 @@
 # Khushi Collection · orders and admin
 
-Branch **feature/store-orders** mein GitHub Pages wale design, gallery, night mode aur WhatsApp ke saath naya checkout hai. Yeh branch apne aap main website ko update nahi karti.
+Is project mein poori storefront, 50 product photos, ek banner aur Node order service hain.
 
-## Order kaise dekhein
+## GitHub Pages par order kaise milega
+
+- Customer product aur size select karke **Add to Bag → Order on WhatsApp** dabaye. WhatsApp mein product code, size, quantity, delivery charge aur total apne aap aa jayenge. Customer **Send** dabayega tabhi message 8791864043 par aayega.
+- Stock aur delivery WhatsApp par confirm karein. WhatsApp order admin panel mein apne aap save nahi hota.
+- GitHub Pages par HTML, CSS, JavaScript aur photos chalti hain. Checkout aur admin panel ke liye Node service aur Firestore chahiye. Jab tak service connect nahi hai, site WhatsApp orders par chalegi.
+- `images/` mein 51 alag JPEGs hain. Files ke naam [Pexels](https://www.pexels.com/license/) ke original photo IDs hain. Ye catalogue ki sample photos hain. Actual sale se pehle products, photos, prices aur contact details check karein.
+
+## Private demo mein order kaise dekhein
 
 1. Private demo mein **Try a test order** dabao. Test customer aur sample delivery details taiyaar milengi.
 2. **Place test order** dabao. KC order number milega. Kisi ko paisa ya message nahi jaata.
@@ -20,12 +27,13 @@ VS Code ke terminal mein Git ke saath ye commands chalao.
     cd khushi-orders
     npm ci
 
-Manual copy ke liye private demo mein `/code.html` kholein. Har file ka naam aur folder exactly wahi rakhein. Server ki secret settings is page par nahi hoti.
+Manual copy ke liye private demo mein `/code.html` kholein. Har file ka naam aur folder exactly wahi rakhein. Photos ke liye GitHub se `images/` folder bhi lein. Is folder ke bina original Pexels links se photos load karne ke liye internet chahiye. Server ki secret settings is page par nahi hoti.
 
 | File | Kaam |
 |---|---|
 | index.html, khushi.css, khushi.js | Original shop, wishlist, bag, theme and gallery |
-| catalog.js | Shared product IDs, prices, photos and size options |
+| catalog.js, images/ | Shared product IDs, prices, size options and local sample photos |
+| _config.yml | Keeps the API, tests and demo copy page out of the GitHub Pages build |
 | order-ui.js, order-ui.css | Sign-in, checkout, payment and My orders |
 | admin.html, admin.js | Staff orders, notifications and stock |
 | store-config.js | Public API origin if the shop uses GitHub Pages |
@@ -53,9 +61,10 @@ With the emulator running, `npm test` runs the Node integration tests against a 
 
     python -m pip install playwright
     python -m playwright install chromium
+    python tests/pages.py
     python tests/checkout.py 3000
 
-The browser tests create two sample COD orders, update stock and check mobile and desktop layouts. External photo requests are blocked in the test runner unless KC_TEST_PHOTOS_DIR points to local Pexels photo fixtures. The storefront itself uses the original remote photo URLs.
+The Pages test simulates the published URL path locally, checks all 51 images and inspects the prefilled WhatsApp link without sending messages. The checkout test creates two sample COD orders, updates stock and checks tracking on mobile and desktop.
 
 ## Setting up a real shop later
 

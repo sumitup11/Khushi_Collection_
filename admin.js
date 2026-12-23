@@ -302,6 +302,11 @@ document.addEventListener('visibilitychange', () => {
   if (token && !document.hidden) busy(() => sync(true));
 });
 busy(async () => {
+  if (WHATSAPP_ONLY) {
+    $('gateNote').textContent =
+      'Orders are sent to the shop on WhatsApp. Connect the order service to manage orders and stock here.';
+    return;
+  }
   const settings = await call('shop');
   demo = settings.demo;
   $('access').hidden = false;

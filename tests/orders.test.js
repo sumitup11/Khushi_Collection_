@@ -123,6 +123,17 @@ test('50 styles, real-mode stock initially zero, SKU list matches Firestore', as
   assert.equal((await api('shop')).demo, false);
   await api('orders', buyer, details(), 409);
 });
+test('store serves the banner and all 50 distinct catalogue photos locally', async () => {
+  const photos = new Set();
+  for (const id of [28405815, ...products.map((p) => p.pic)]) {
+    const image = await fetch(base + '/images/' + id + '.jpg');
+    assert.equal(image.status, 200);
+    assert.equal(image.headers.get('content-type'), 'image/jpeg');
+    photos.add(crypto.createHash('sha256').update(Buffer.from(await image.arrayBuffer())).digest('hex'));
+  }
+  assert.equal(photos.size, 51);
+  assert.equal((await fetch(base + '/images/unknown.jpg')).status, 404);
+});
 test('sign-in, protected staff operations, logout, CORS and static allowlist', async () => {
   await api('auth/admin', null, { key: 'preview' }, 403);
   await api('admin/orders', null, null, 401);

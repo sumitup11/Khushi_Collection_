@@ -1,6 +1,12 @@
 const $ = id => document.getElementById(id);
 const money = n => "₹" + n.toLocaleString("en-IN");
-const photo = id => "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&w=600";
+const photo = id => "images/" + id + ".jpg";
+
+// Manual copies without the images folder can still load the original Pexels photos.
+function useOriginalPhoto(img, id) {
+    img.onerror = null;
+    img.src = "https://images.pexels.com/photos/" + id + "/pexels-photo-" + id + ".jpeg?auto=compress&cs=tinysrgb&w=600";
+}
 
 let stock = null;
 let category = "All";
@@ -64,7 +70,7 @@ function zoomPhoto(src) {
 $("galleryGrid").innerHTML = products
     .filter((p, i) => i % 6 === 0)
     .slice(0, 8)
-    .map(p => `<img loading="lazy" alt="${p.name}" onclick="zoomPhoto(this.src)" src="${photo(p.pic)}">`)
+    .map(p => `<img loading="lazy" onerror="useOriginalPhoto(this, ${p.pic})" alt="${p.name}" onclick="zoomPhoto(this.src)" src="${photo(p.pic)}">`)
     .join("");
 
 // Show products
@@ -95,7 +101,7 @@ function render() {
 
     $("grid").innerHTML = list.map(p => `
  <article>
-  <img loading="lazy" alt="${p.name}" onclick="zoomPhoto(this.src)" src="${photo(p.pic)}">
+  <img loading="lazy" onerror="useOriginalPhoto(this, ${p.pic})" alt="${p.name}" onclick="zoomPhoto(this.src)" src="${photo(p.pic)}">
   <button class="fav" aria-label="Save ${p.name}" onclick="like(${p.id})">${likes.includes(p.id) ? "♥" : "♡"}</button>
   <div class="info">
    <small>${p.code}</small>
@@ -143,7 +149,7 @@ function showBag() {
         sum += p.price * qty;
 
         const text = p.code + " " + p.name + " | Size " + size + " | Quantity " + qty;
-        msg += text + "\n";
+        msg += text + " | " + money(p.price * qty) + "\n";
 
         const row = document.createElement("div");
         row.className = "row";
@@ -167,9 +173,13 @@ function showBag() {
 
     $("total").textContent = sum ? "Delivery " + money(fee) + " | Total " + money(sum + fee) : "Your shopping bag is empty.";
     $("send").style.display = sum ? "inline-block" : "none";
-    $("send").href = "https://wa.me/918791864043?text=" + encodeURIComponent(msg + "\nEstimated Total " + money(sum + fee));
+    $("send").textContent = stock ? "Enquire on WhatsApp" : "Order on WhatsApp";
+    msg += "\nDelivery " + (fee ? money(fee) : "Free") + "\nEstimated Total " + money(sum + fee);
+    $("send").href = "https://wa.me/918791864043?text=" + encodeURIComponent(msg);
 
-    $("bagNote").textContent = "";
+    $("bagNote").textContent = sum && !stock
+        ? "Tap Send in WhatsApp to share your order. We’ll confirm stock and delivery in the chat."
+        : "";
     $("checkout").hidden = !sum || !stock;
     $("checkout").disabled = !sum || Object.entries(bag).some(([key,q])=>{
         const [id,size] = key.split(":");
