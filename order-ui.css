@@ -1,0 +1,557 @@
+[hidden] {
+  display: none !important;
+}
+:root {
+  --wine: #711634;
+  --ink: #4c132b;
+  --gold: #ffcf8e;
+  --rule: #e5b7ab;
+  --pale: #fff2e6;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 3px solid #d18843;
+  outline-offset: 3px;
+}
+.demo-bar,
+.order-links,
+.spread,
+.dialog-head,
+.desk-header,
+.desk-tools,
+.desk-nav,
+.desk-filters,
+.ticket-top,
+.ticket-actions,
+.ticket-actions form,
+.order-item,
+.size-grid,
+.sync {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.demo-bar,
+.order-links {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.demo-bar {
+  font-size: 13px;
+  padding: 9px 14px;
+  background: #ffdbad;
+  gap: 10px 20px;
+}
+.demo-bar button,
+.order-links button,
+.plain {
+  font-size: 14px;
+  font-weight: 600;
+  background: none;
+  color: var(--wine);
+  border: none;
+  padding: 7px 2px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.demo-bar a,
+.history a,
+.desk a {
+  color: inherit;
+}
+.order-links {
+  margin: 12px auto;
+  gap: 26px;
+}
+#staffLink {
+  text-decoration: underline;
+}
+.wide {
+  width: 100%;
+  font-weight: bold;
+  margin: 0 0 10px;
+}
+.gold,
+.btn.gold {
+  background: var(--gold);
+  color: var(--ink);
+}
+#bagNote:not(:empty),
+#orderError:not(:empty) {
+  color: #a31a36;
+  font-size: 14px;
+  margin-block: 12px;
+}
+.order-dialog {
+  width: min(520px, 94vw);
+  padding-top: 0;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+.dialog-head {
+  padding: 20px 0 15px;
+  position: sticky;
+  top: 0;
+  background: #ffeadb;
+  z-index: 1;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--rule);
+}
+.dialog-head h2 {
+  margin: 0;
+  font: 30px Georgia;
+}
+.dialog-head button {
+  padding: 8px 12px;
+}
+.fields,
+.receipt,
+.order-summary,
+.history {
+  display: grid;
+  gap: 14px;
+  line-height: 1.45;
+}
+.fields label,
+.size-grid label {
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.fields input,
+.fields textarea,
+.fields select,
+.size-grid input {
+  font: normal 16px Arial;
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid #ca8983;
+  color: #611230;
+  padding: 11px 12px;
+  border-radius: 9px;
+  background: #fff5ec;
+  min-width: 0;
+}
+.fields textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+.fields small,
+.desk small,
+.history small {
+  color: #885563;
+  line-height: 1.4;
+}
+.fields > button:not(.plain),
+.receipt button {
+  min-height: 47px;
+  font-weight: bold;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 11px;
+}
+.callout {
+  border-radius: 12px;
+  padding: 14px;
+  background: #ffdabd;
+  font-size: 14px;
+}
+.order-summary {
+  margin-bottom: 16px;
+  gap: 6px;
+}
+.total {
+  border-top: 1px solid #bd745e66;
+  padding-top: 10px;
+  font-size: 17px;
+}
+.demo-note {
+  font-size: 13px;
+  color: #794034;
+}
+.receipt {
+  text-align: center;
+  overflow-wrap: anywhere;
+  padding: 10px 4px;
+}
+.receipt strong {
+  font: 600 19px Georgia;
+}
+.seal {
+  display: grid;
+  place-content: center;
+  color: #ffebb4;
+  background: var(--wine);
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+  font-size: 29px;
+  margin: auto;
+}
+.history {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+  gap: 7px;
+}
+.order-dialog .spread {
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Staff order management */
+.desk {
+  background: #fff1e9;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.desk main {
+  max-width: 1140px;
+  padding: 32px 4% 80px;
+}
+.desk-header {
+  background: linear-gradient(110deg, #4f102b, #86143e);
+  color: #fff0d5;
+  padding: 20px 6%;
+  flex-wrap: wrap;
+}
+.wordmark {
+  font: 29px Georgia;
+  text-decoration: none;
+  letter-spacing: -0.6px;
+}
+.wordmark em {
+  color: var(--gold);
+}
+.desk-tools {
+  font-size: 14px;
+  gap: 22px;
+}
+.desk-tools button {
+  background: none;
+  padding: 9px 14px;
+}
+.desk h1 {
+  font: normal clamp(36px, 5vw, 50px)/1.15 Georgia;
+  letter-spacing: -1.4px;
+}
+.desk #gate {
+  margin: 5vh auto;
+  max-width: 450px;
+  display: grid;
+  gap: 15px;
+  background: #ffe2d5;
+  border: 1px solid var(--rule);
+  padding: 30px;
+  border-radius: 18px;
+}
+#gate > small,
+#deskType,
+.buyer > small {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.7px;
+  color: #953852;
+}
+.desk-title,
+.sync,
+.ticket-top,
+.ticket-top > div,
+.ticket-actions,
+.ticket-actions form,
+.desk-filters {
+  flex-wrap: wrap;
+}
+#message:not(:empty) {
+  position: sticky;
+  top: 10px;
+  z-index: 2;
+  color: #fff1d1;
+  background: #641532;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin: 0 auto 15px;
+  overflow-wrap: anywhere;
+}
+.metrics {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 22px auto;
+}
+.metrics > div {
+  padding: 16px 19px;
+  border-radius: 14px;
+  background: #ffe1d5;
+  border: 1px solid #eec3b7;
+}
+.metrics > div:first-child {
+  background: #711332;
+  color: #ffde9c;
+  border-color: #711332;
+}
+.metrics > div:first-child small {
+  color: #ffead1;
+}
+.metrics strong {
+  display: block;
+  font: 600 31px Georgia;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.desk-nav {
+  justify-content: start;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 18px;
+  gap: 25px;
+}
+.desk-nav button {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 10px 2px;
+}
+.desk-nav button[aria-pressed='true'] {
+  box-shadow: 0 3px var(--wine);
+}
+.desk-filters input {
+  flex: 1 1 250px;
+}
+.desk-filters select,
+.desk-filters input {
+  background: #fff8ef;
+  border-color: #d7ac9e;
+  border-radius: 10px;
+  font-size: 15px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+#alerts {
+  font-size: 13px;
+  margin: 13px 0 20px;
+  color: #784659;
+}
+.blank,
+.ticket,
+.stock-line {
+  padding: 20px;
+  background: #fff9f3;
+  border-radius: 16px;
+  border: 1px solid var(--rule);
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+  box-shadow: 0 5px 14px #63202f05;
+}
+.blank {
+  text-align: center;
+  padding-block: 44px;
+}
+.blank h2 {
+  font: 28px Georgia;
+  margin-bottom: 5px;
+}
+.blank .btn {
+  margin-top: 18px;
+}
+.ticket-top {
+  border-bottom: 1px solid #eed0c4;
+  padding-bottom: 15px;
+}
+.ticket-top > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ticket-top strong {
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+.badge {
+  display: inline-block;
+  border-radius: 20px;
+  background: #f7dcc6;
+  padding: 4px 12px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.badge.Placed {
+  background: #ffdc8e;
+  color: #633407;
+}
+.badge.Shipped {
+  background: #d9e8fa;
+  color: #284f87;
+}
+.badge.Delivered {
+  background: #c5ead7;
+  color: #18513d;
+}
+.badge.Cancelled,
+.badge.PaymentReview {
+  background: #ffd4d4;
+  color: #891731;
+}
+.ticket-details {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 28px;
+  margin: 18px auto;
+}
+.buyer h3,
+.stock-line h3 {
+  font: 600 21px Georgia;
+  margin: 3px 0 5px;
+}
+.buyer p {
+  margin-bottom: 6px;
+}
+.order-item {
+  margin-bottom: 12px;
+}
+.order-item small {
+  display: block;
+}
+.ticket-actions {
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid #eed0c4;
+  justify-content: flex-end;
+}
+.ticket-actions > small {
+  margin-right: auto;
+}
+.ticket-actions form input {
+  width: 260px;
+  max-width: 100%;
+}
+.stock-line {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  align-items: center;
+  gap: 20px;
+}
+.size-grid {
+  justify-content: start;
+  flex-wrap: wrap;
+}
+.size-grid input {
+  width: 84px;
+  padding: 9px 6px;
+}
+@media (max-width: 700px) {
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .metrics > div {
+    padding: 12px 14px;
+  }
+  .metrics strong {
+    font-size: 24px;
+  }
+  .desk main {
+    padding-top: 22px;
+  }
+  .ticket-details,
+  .stock-line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .desk-filters select,
+  .ticket-actions form,
+  .ticket-actions form input,
+  .ticket-actions form button {
+    width: 100%;
+  }
+  .desk-header {
+    padding-block: 15px;
+    gap: 8px;
+  }
+  .wordmark {
+    font-size: 24px;
+  }
+  .desk-tools {
+    gap: 12px;
+  }
+  .desk-tools button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .desk-title {
+    gap: 4px;
+  }
+  .ticket,
+  .stock-line {
+    padding: 15px;
+  }
+  .ticket-actions > small {
+    margin-right: auto;
+  }
+  .order-dialog {
+    padding-inline: 16px;
+  }
+  .order-dialog input,
+  .order-dialog textarea,
+  .order-dialog select {
+    font-size: 16px;
+  }
+  .demo-bar {
+    gap: 0 18px;
+  }
+  .demo-bar span {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.desk-tools {
+  flex-wrap: wrap;
+}
+@media (max-width: 440px) {
+  .desk-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .desk-tools button {
+    font-size: 12px;
+  }
+}
+
+/* Keep the storefront night-mode preference through the entire checkout. */
+.dark .order-links button, .dark dialog .plain, .dark .history a,
+.dark .fields small, .dark .history small, .dark .demo-note, .dark #orderError, .dark #bagNote {
+  color: #ffd6ab;
+}
+.dark .dialog-head { background: var(--dlg); border-color: var(--line); }
+.dark .callout { background: #55233b; color: #ffe1cf; }
+.dark .fields input, .dark .fields textarea, .dark .fields select {
+  background: var(--field);
+  color: var(--text);
+  border-color: var(--border);
+}
+.dark .fields input::placeholder,.dark .fields textarea::placeholder { color: #d4b1be; }
+.dark .order-links button:hover,.dark dialog .plain:hover { background: #57233c; }
+.dark .demo-bar {color: var(--ink);}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {transition:none!important}
+}

@@ -6,12 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Khushi Collection</title>
     <link rel="stylesheet" href="khushi.css">
+    <link rel="stylesheet" href="order-ui.css">
+
 </head>
 
 <body>
 
     <div class="top">✦ Free delivery on ₹999+ | Delivery in 2–3 days ✦</div>
 
+    <aside id="demoBanner" class="demo-bar" hidden>
+        <span>Private demo · Use sample details only</span>
+        <button id="tryDemo">Try a test order</button>
+        <a href="admin.html" target="_blank" rel="noopener">Admin panel ↗</a>
+    </aside>
     <header>
         <h1>Khushi Collection</h1>
         <p>FASHION • BEAUTY • ELEGANCE</p>
@@ -60,6 +67,10 @@
             <button id="saved" onclick="only=!only;render()">♡ Wishlist</button>
             <button id="bag" onclick="showBag()">🛍 Bag (0)</button>
         </nav>
+        <div class="order-links" id="orderLinks" hidden>
+            <button id="myOrders">My orders</button>
+            <button id="account">Sign in</button>
+        </div>
         <p id="count"></p>
         <div id="grid"></div>
     </main>
@@ -91,7 +102,9 @@
         <h2>Shopping Bag</h2>
         <div id="lines"></div>
         <p id="total"></p>
-        <a class="btn" id="send" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <p id="bagNote" role="status"></p>
+        <button id="checkout" class="wide" hidden>Checkout →</button>
+        <a class="btn" id="send" target="_blank" rel="noopener">Enquire on WhatsApp</a>
     </dialog>
 
     <dialog id="photoDialog">
@@ -99,6 +112,14 @@
         <img id="bigphoto" alt="Product preview">
     </dialog>
 
+    <dialog id="orderDialog" class="order-dialog" aria-labelledby="dialogTitle">
+        <div class="dialog-head">
+            <h2 id="dialogTitle">Checkout</h2>
+            <button id="dismiss" aria-label="Close">✕</button>
+        </div>
+        <div id="orderBody"></div>
+        <p id="orderError" role="alert"></p>
+    </dialog>
     <footer id="contact">
         <h2>Khushi Collection</h2>
         <p>Fashion for every celebration</p>
@@ -109,12 +130,16 @@
         <p>Return requests within 1–2 days of delivery.</p>
         <p>Sample photos from Pexels. Confirm price and availability before ordering.</p>
         <br>
+        <a id="staffLink" href="admin.html" hidden>Store admin</a>
         <p>© Khushi Collection</p>
     </footer>
 
     <a class="whatsapp" href="https://wa.me/919368187066" target="_blank" rel="noopener">💬 WhatsApp</a>
 
+    <script src="store-config.js"></script>
+    <script src="catalog.js"></script>
     <script src="khushi.js"></script>
+    <script src="order-ui.js"></script>
 </body>
 
 </html>

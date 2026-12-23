@@ -1,0 +1,7 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All customer and staff requests go through the authenticated server.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Order desk · Khushi Collection</title>
+    <link rel="stylesheet" href="khushi.css" />
+    <link rel="stylesheet" href="order-ui.css" />
+  </head>
+  <body class="desk">
+    <div class="desk-header">
+      <a class="wordmark" href="./">Khushi <em>Collection</em></a>
+      <div class="desk-tools">
+        <a href="./">View shop ↗</a><button id="notify" hidden>Desktop alerts</button
+        ><button id="logout" hidden>Sign out</button>
+      </div>
+    </div>
+    <main>
+      <section id="gate">
+        <small>KHUSHI COLLECTION · STAFF</small>
+        <h1>Order desk</h1>
+        <p id="gateNote">Connecting to store…</p>
+        <form id="access" class="fields" hidden>
+          <label
+            >Admin key<input id="adminKey" type="password" autocomplete="current-password" required
+          /></label>
+          <button>Sign in</button>
+        </form>
+      </section>
+      <p id="message" role="status"></p>
+      <section id="desk" hidden>
+        <div class="spread desk-title">
+          <div>
+            <small id="deskType">STORE ADMIN</small>
+            <h1>Order desk</h1>
+          </div>
+          <div class="sync">
+            <small id="syncTime"></small><button id="sync" class="plain">↻ Refresh</button>
+          </div>
+        </div>
+        <div class="metrics">
+          <div><small>New orders</small><strong id="placed">0</strong></div>
+          <div><small>To ship</small><strong id="confirmed">0</strong></div>
+          <div><small>In transit</small><strong id="shipped">0</strong></div>
+          <div><small>Delivered sales</small><strong id="sales">₹0</strong></div>
+        </div>
+        <div class="desk-nav">
+          <button id="ordersTab" aria-pressed="true">Orders</button>
+          <button id="stockTab" aria-pressed="false">Stock</button>
+        </div>
+        <div class="desk-filters">
+          <input
+            type="search"
+            id="query"
+            placeholder="Search order number, name or mobile"
+            aria-label="Search orders and stock"
+          />
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option>Placed</option>
+            <option>Confirmed</option>
+            <option>Shipped</option>
+            <option>Delivered</option>
+            <option>Cancelled</option>
+            <option value="AwaitingPayment">Payment pending</option>
+            <option value="PaymentReview">Payment review</option>
+          </select>
+        </div>
+        <div id="alerts"></div>
+        <section id="records"></section>
+      </section>
+    </main>
+    <script src="store-config.js"></script>
+    <script src="catalog.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
