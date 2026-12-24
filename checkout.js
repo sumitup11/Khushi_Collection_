@@ -20,7 +20,7 @@ $("preview").onclick = () => {
   $("account").close();
   $("store").hidden = false;
   document.body.classList.remove("locked");
-  $("accountLink").textContent = "Exit demo";
+  $("accountLink").textContent = "Exit guest mode";
   $("accountLink").onclick = () => location.reload();
   document.querySelector(".top").textContent = "Guest preview · Orders stay in this tab only";
 };
@@ -31,7 +31,7 @@ function paymentOptions(box, order) {
   const info = document.createElement("p");
   box.append(info);
   if (!settings.paymentsEnabled || settings.useEmulator || !order.uid) {
-    info.textContent = "UPI demo · No money will be collected.";
+    info.textContent = "UPI · No money will be collected.";
     return;
   }
   info.textContent = "Pay once to " + settings.upi + ". If you already paid, wait for the store to confirm.";
@@ -66,12 +66,12 @@ $("send").onclick = async () => {
     form.hidden = false;
     $("payment").replaceChildren();
     $("feedback").textContent = "";
-    $("checkoutTitle").textContent = user ? "Delivery details" : "Demo · Use sample details";
+    $("checkoutTitle").textContent = user ? "Delivery details" : "Use sample details";
     const bill = invoice(bag);
     $("summary").textContent = orderSummary({items:bag});
     $("place").textContent = (user ? "Place order · " : "Try checkout · ") + money(bill.total);
     form.elements.method.options[1].textContent =
-      settings.paymentsEnabled && user && !settings.useEmulator ? "UPI" : "UPI (demo)";
+      settings.paymentsEnabled && user && !settings.useEmulator ? "UPI" : "UPI (no transfer)";
     form.elements.recipient.value = user?.displayName || "";
   } catch {
     $("fallback").hidden = false;
@@ -112,7 +112,7 @@ form.onsubmit = async event => {
     render();
     form.reset();
     form.hidden = true;
-    $("checkoutTitle").textContent = user ? "Order received" : "Demo complete";
+    $("checkoutTitle").textContent = user ? "Order received" : "Saved in this tab";
     $("feedback").textContent = "Order " + ref.id + "\n" + orderSummary(order) +
       (order.method === "cod" ? "\nCash on delivery" : "\nUPI · Unpaid");
     paymentOptions($("payment"), {...order,id:ref.id});
@@ -146,7 +146,7 @@ function showHistory(list) {
     // Guest practice is local. Signed-in customers never see these controls.
     if (!order.uid && order.stage !== "Delivered") {
       const test = document.createElement("button");
-      test.textContent = order.paid ? "Demo · Next shipping step" : "Demo · Simulate payment";
+      test.textContent = order.paid ? "Next shipping step" : "Simulate payment";
       test.onclick = () => {
         if (!order.paid) order.paid = true;
         else order.stage = stages[stages.indexOf(order.stage) + 1];
