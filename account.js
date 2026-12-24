@@ -8,12 +8,13 @@
   try {
     if (typeof firebaseConfig === 'undefined' || !firebaseConfig.apiKey || !firebaseConfig.appId || !firebaseConfig.projectId)
       return say('Website owner: config.js mein Firebase web config add karein.');
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth(), db = firebase.firestore();
+    
+
     const profile = user => db.collection('users').doc(user.uid);
     let signup = false;
     function mode(create) {
       signup = create;
+      get('resetPass').hidden = create;
       get('pass').minLength = create ? 6 : 1;
       get('pass').value = '';
       get('nameRow').hidden = !create;
@@ -24,13 +25,24 @@
       say('');
     }
     get('switchMode').onclick = () => mode(!signup);
+    get("resetPass").onclick = async () => {
+      const email = get("mail").value.trim();
+      if (!email || !get("mail").checkValidity()) return say("Enter your email first.");
+      try {
+        await auth.sendPasswordResetEmail(email);
+        say("If your email is registered, check your inbox for a reset link.");
+      } catch { say("Could not send a reset link. Check your connection and retry."); }
+    };
     function display(name) {
       link.textContent = name || 'My account';
       get('nickname').value = name;
     }
     auth.onAuthStateChanged(user => {
+      loadBag(user ? user.uid : "guest");
+      get("preview").hidden = Boolean(user);
+      link.onclick = event => { event.preventDefault(); dialog.showModal(); };
       const store = get('store');
-      if (user && store.hidden) dialog.close();
+      if (user && dialog.open) dialog.close();
       store.hidden = !user;
       document.body.classList.toggle('locked', !user);
       get('dismiss').hidden = !user;

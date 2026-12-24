@@ -1,0 +1,56 @@
+/* Shop and dashboard */
+:root{--bg:#fffaf4;--card:#fff;--field:#fffcf8;--dlg:#fffaf4;--band:#f5e7df;--chip:#fff;--line:#dfcfc4;--border:#d4bcae;--text:#3d202a}
+body {font-family:system-ui,sans-serif}
+body.locked {background:linear-gradient(100deg,#23081542,#2007150a),url(https://assets.myntassets.com/assets/images/32008867/2025/6/15/4b09090f-3704-4bf0-9837-59f6791ad6551749980540040-KALINI-Ethnic-Motifs-Printed-Saree-901749980539581-1.jpg) center 32%/cover fixed}
+.locked #account {margin:4vh 7vw 4vh auto;padding:clamp(22px,3vw,44px);border-radius:20px}
+.locked .brand {font-weight:400;letter-spacing:-1px}
+.locked #account #resetPass {background:transparent;color:var(--price);padding:6px}
+#account #preview{font-size:14px}
+.top,.menu{background:#391126;color:#ffe2af}
+.menu button,.menu a{background:transparent;color:#ffebc9;border:0;font-size:14px;padding:8px 11px}
+.menu button:hover,.menu a:hover{background:#fff1d5;color:#391126}
+header h1,.heading,.desk h1,.ticket h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}
+.hero{background-position:50% 27%;padding:9vw 8%}
+.hero p,header p{letter-spacing:3px}
+.benefits{background:var(--band)}
+#shop{padding-top:42px}
+#grid article{border-radius:14px;box-shadow:0 4px 20px #4021180a;border:1px solid var(--line)}
+.info small{letter-spacing:1px;font-size:11px}
+.info h3{min-height:2.5em;line-height:1.25}
+.info button,#send,.desk .btn{background:#59142e;color:#fff8eb;border:0}
+.info button:hover,#send:hover{background:#803452}
+#search{max-width:660px;display:block;margin:16px auto}
+#history{width:min(580px,94vw)}
+#records section{border-bottom:1px solid var(--line);padding:14px 0}
+#records p,#summary,#feedback{white-space:pre-line;line-height:1.65;overflow-wrap:anywhere}
+#records img,#payment img{display:block;max-width:100%;margin:12px auto}
+#records ol{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;gap:4px;font-size:clamp(10px,3vw,14px);margin:16px 0}
+#records li{border-top:4px solid var(--line);padding-top:7px}
+#records .done{border-color:#328669}
+#records [aria-current]{font-weight:bold}
+#saving{color:var(--price);margin-top:16px}
+#cart .row button{flex-shrink:0;padding:9px 12px}
+#cart .row{overflow-wrap:anywhere}
+.desk .advance{margin:4px 8px 4px 0}
+.desk .ticket{box-shadow:0 6px 20px #2c001109}
+#checkout #place:disabled,button:disabled{opacity:.55;cursor:wait}
+@media(max-width:680px){
+  .locked #account{margin:auto}
+  .menu{gap:2px;padding:6px}
+  .menu a,.menu button{font-size:13px;padding:7px}
+  .hero{padding:65px 20px}
+  nav select{max-width:100%;padding:10px;font-size:14px}
+  .info small{letter-spacing:0;font-size:10px}
+  .info h3{min-height:3.75em}
+  #history,#cart{padding:16px}
+  .row{font-size:14px;gap:5px}
+  .desk .controls label{min-width:100%}
+}
+@media print{.desk button,.controls,#status{display:none}.ticket{break-inside:avoid}}
+body.locked {background-position:center 14%}
+.hero {background-position:center 16%}
+@media(max-width:1350px){.whatsapp{display:none}}
+#status,#feedback,#notice{overflow-wrap:anywhere}
+#records button{margin:5px 8px 0 0}
+#store header h1{font-size:clamp(30px,5vw,56px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

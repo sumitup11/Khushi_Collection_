@@ -3,28 +3,41 @@ let only = false;
 let likes = [];
 let bag = {};
 
-// Load saved data
-try {
-    likes = JSON.parse(localStorage.kcLikes || "[]");
-    bag = JSON.parse(localStorage.kcBag || "{}");
-} catch (error) { }
-
+let storageKey = "guest";
 const sizes = p => ["Kurti", "Lehenga"].includes(p.cat) ? ["S","M","L","XL","XXL"] : ["One size"];
 const selected = {};
+function loadBag(uid) {
+    storageKey = "khushi100." + uid;
+    bag = {};
+    likes = [];
+    for (const id of Object.keys(selected)) delete selected[id];
+    only = false;
+    category = "All";
+    $("search").value = "";
+    $("sort").value = "0";
+    $("budget").value = "";
+
+try {
+    likes = JSON.parse(localStorage[storageKey+".likes"] || "[]");
+    bag = JSON.parse(localStorage[storageKey+".bag"] || "{}");
+} catch (error) { }
+
 likes = Array.isArray(likes) ? [...new Set(likes.filter(id => Number.isInteger(id) && products[id]))] : [];
 bag = Object.fromEntries(Object.entries(bag || {}).filter(([key, qty]) => {
     const [id, size] = key.split(":");
     const p = products[id];
-    return p && key === p.id + ":" + size && sizes(p).includes(size) && Number.isSafeInteger(qty) && qty > 0;
+    return p && key === p.id + ":" + size && sizes(p).includes(size) && Number.isSafeInteger(qty) && qty > 0 && qty <= 99;
 }));
+    render();
+}
 new ResizeObserver(([entry]) => {
     document.documentElement.style.scrollPaddingTop = entry.target.offsetHeight + 6 + "px";
 }).observe(document.querySelector(".menu"));
 
 function save() {
     try {
-        localStorage.kcLikes = JSON.stringify(likes);
-        localStorage.kcBag = JSON.stringify(bag);
+        localStorage[storageKey+".likes"] = JSON.stringify(likes);
+        localStorage[storageKey+".bag"] = JSON.stringify(bag);
     } catch (error) { }
 }
 
@@ -55,22 +68,17 @@ function like(id) {
     render();
 }
 
-// Photo zoom
-function zoomPhoto(src) {
-    $("bigphoto").src = src;
-    $("photoDialog").showModal();
-}
-
 // Gallery (8 photos taken from the products)
 $("galleryGrid").innerHTML = products
-    .filter((p, i) => i % 6 === 0)
+    .filter((p, i) => i % 13 === 0)
     .slice(0, 8)
-    .map(p => `<img loading="lazy" alt="${p.name}" onclick="zoomPhoto(this.src)" src="${photo(p.pic)}">`)
+    .map(p => `<img tabindex="0" role="button" loading="lazy" alt="${p.name}" onclick="openGallery(${p.id})" src="${p.photos[0]}">`)
     .join("");
 
 // Show products
 function toggleWishlist() {
     only = !only;
+    $("budget").value = "";
     category = "All";
     $("search").value = "";
     render();
@@ -81,13 +89,14 @@ function render() {
 
     const list = products.filter(p =>
         (category === "All" || p.cat === category)
+        && (!$("budget").value || p.price <= Number($("budget").value))
         && (!only || likes.includes(p.id))
-        && (p.name + " " + p.code).toLowerCase().includes(q)
+        && (p.name + " " + p.code + " " + p.title).toLowerCase().includes(q)
     );
 
     list.sort((a, b) => (a.price - b.price) * Number($("sort").value));
 
-    $("cats").innerHTML = ["All", ...groups.map(g => g[0])]
+    $("cats").innerHTML = ["All", ...categories]
         .map(c => `<button class="${category === c ? "active" : ""}">${c}</button>`).join("");
 
     $("saved").classList.toggle("active", only);
@@ -98,10 +107,10 @@ function render() {
 
     $("grid").innerHTML = list.map(p => `
  <article>
-  <img loading="lazy" alt="${p.name}" onclick="zoomPhoto(this.src)" src="${photo(p.pic)}">
+  <img tabindex="0" role="button" loading="lazy" alt="${p.name}" onclick="openGallery(${p.id})" src="${p.photos[0]}">
   <button class="fav" aria-pressed="${likes.includes(p.id)}" aria-label="Save ${p.name}" onclick="like(${p.id})">${likes.includes(p.id) ? "♥" : "♡"}</button>
   <div class="info">
-   <small>${p.code}</small>
+   <small>${p.code} · ${p.photos.length} photos</small>
    <h3>${p.name}</h3>
    <b>${money(p.price)}</b>
    <select id="s${p.id}" aria-label="Size">
@@ -118,6 +127,7 @@ $("grid").onchange = e => {
 // Add to bag
 function add(id) {
     const key = id + ":" + $("s" + id).value;
+    if (bag[key] >= 99) return showBag();
     bag[key] = (bag[key] || 0) + 1;
     save();
     render();
@@ -153,18 +163,27 @@ function showBag() {
             showBag();
         };
 
-        row.append(remove);
+        const plus = document.createElement("button");
+        plus.textContent = "+";
+        plus.disabled = qty >= 99;
+        plus.setAttribute("aria-label", "Add one " + p.name);
+        plus.onclick = () => {
+            bag[key]++;
+            save();
+            render();
+            showBag();
+        };
+        row.append(remove, plus);
         box.append(row);
     }
 
     // Delivery charges
     const fee = sum && sum < 999 ? 49 : 0;
 
+    $("saving").textContent = fee ? "Add " + money(999-sum) + " for free shipping" : sum ? "Free shipping unlocked" : "";
     $("total").textContent = sum ? "Delivery " + money(fee) + " | Total " + money(sum + fee) : "Your shopping bag is empty.";
     $("send").style.display = sum ? "inline-block" : "none";
 
-    const order = invoice(bag).lines.map(({product,size,qty}) => product.code+" "+product.name+" · "+size+" × "+qty);
-    $("whatsappOrder").href="https://wa.me/919368187066?text="+encodeURIComponent(["Khushi Collection",...order,"Total "+money(sum+fee)].join("\n"));
     if (!$("cart").open) { $("cart").showModal(); }
 }
 
@@ -183,3 +202,11 @@ $("sort").onchange = render;
 
 // Start website
 render();
+
+$("budget").onchange = render;
+document.addEventListener("keydown", event => {
+  if (event.target.matches('img[role="button"]') && ["Enter"," "].includes(event.key)) {
+    event.preventDefault();
+    event.target.click();
+  }
+});

@@ -109,7 +109,7 @@ header p {
 }
 
 .hero {
-    background: linear-gradient(90deg, #450c27 5%, #63102f88 55%, transparent), url("https://images.pexels.com/photos/28405815/pexels-photo-28405815.jpeg?auto=compress&cs=tinysrgb&w=600");
+    background: linear-gradient(90deg, #450c27 5%, #63102f88 55%, transparent), url("https://assets.myntassets.com/assets/images/32008867/2025/6/15/4b09090f-3704-4bf0-9837-59f6791ad6551749980540040-KALINI-Ethnic-Motifs-Printed-Saree-901749980539581-1.jpg");
     background-size: cover;
     background-position: right 35%;
     padding: 10vw 7%;
@@ -527,3 +527,14 @@ body.locked { display:grid; place-items:center; min-height:100dvh; padding:16px 
 .locked #accountTitle { font-size:21px }
 .locked #credentials button { width:100% }
 .locked #credentials input { font-size:16px; padding:13px }
+#photoDialog{text-align:center;padding:16px;width:min(470px,96vw);max-height:96dvh}
+#photoTitle{margin:8px}
+.frame{height:min(48dvh,480px);overflow:auto;background:var(--field);border-radius:12px}
+#bigphoto{height:100%;object-fit:contain;margin:0;cursor:zoom-in;touch-action:pan-y}
+#bigphoto.zoom{width:190%;height:auto;cursor:zoom-out;touch-action:auto}
+.arrows,#thumbs{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0}
+#thumbs button{padding:2px;background:transparent;border-radius:8px;border:2px solid transparent}
+#thumbs img{width:min(14vw,54px);height:min(18vw,70px);display:block;border-radius:5px;object-fit:cover}
+#thumbs button[aria-pressed=true]{border-color:var(--price)}
+#source{color:var(--price)}
+#account #preview{width:100%;background:var(--field);color:var(--text);border:1px solid var(--border)}

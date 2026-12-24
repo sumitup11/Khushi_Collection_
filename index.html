@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Khushi Collection</title>
+    <meta name="referrer" content="no-referrer"><title>Khushi Collection</title>
     <link rel="stylesheet" href="khushi.css">
-<link rel="stylesheet" href="orders.css"></head>
+<link rel="stylesheet" href="orders.css"><link rel="stylesheet" href="studio.css"></head>
 
 <body class="locked">
 <div id="store" hidden>
 
-    <div class="top">✦ Free delivery on ₹999+ | Delivery in 2–3 days ✦</div>
+    <div class="top">✦ Student demo · Use sample details only ✦</div>
 
     <header>
         <h1>Khushi Collection</h1>
@@ -23,7 +23,8 @@
         <a href="#shop">Shop</a>
         <a href="#gallery">Gallery</a>
         <a href="#about">About Us</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact">Info</a>
+        <button id="historyBtn">My orders</button>
         <a href="#account" id="accountLink">Login</a>
         <button id="theme" aria-label="Night mode on/off">🌙</button>
     </div>
@@ -44,8 +45,8 @@
             <p>Request within 1–2 days</p>
         </div>
         <div>
-            <h3>💬 Customer Support</h3>
-            <p>8791864043</p>
+            <h3>Order tracking</h3>
+            <p>Open My orders</p>
         </div>
     </div>
 
@@ -54,6 +55,10 @@
         <input id="search" type="search" placeholder="Search Sarees, Kurtis, Jewellery..." aria-label="Search products">
         <nav id="cats"></nav>
         <nav>
+            <select id="budget" aria-label="Price limit">
+                <option value="">Any budget</option><option value="500">Up to ₹500</option>
+                <option value="1000">Up to ₹1,000</option><option value="2000">Up to ₹2,000</option>
+            </select>
             <select id="sort" aria-label="Sort products">
                 <option value="0">Featured</option>
                 <option value="1">Price Low to High</option>
@@ -77,11 +82,10 @@
             <div class="aboutText">
                 <p>Khushi Collection me aapko sarees, kurtis, lehengas, jewellery aur bags ek hi jagah milte hain, har
                     celebration ke liye.</p>
-                <p>Hum chahte hain ki har customer ko achhi quality, sahi price aur fast delivery mile. Order se pehle
-                    availability confirm karne ke liye humein WhatsApp par message karein.</p>
+                <p>Explore as a guest to try checkout and follow a sample delivery.</p>
             </div>
             <div class="stats">
-                <div><b>50+</b><span>Designs</span></div>
+                <div><b>100</b><span>Designs</span></div>
                 <div><b>2–3</b><span>Days delivery</span></div>
                 <div><b>5</b><span>Categories</span></div>
             </div>
@@ -92,47 +96,50 @@
         <button id="close" aria-label="Close bag" onclick="$('cart').close()">✕</button>
         <h2>Shopping Bag</h2>
         <div id="lines"></div>
-        <p id="total"></p>
+        <p id="saving"></p><p id="total"></p>
         <button class="btn" id="send">Checkout →</button>
-        <div id="fallback" hidden><p>Online checkout is unavailable. Please order through WhatsApp.</p>
-        <a class="btn" id="whatsappOrder" target="_blank" rel="noopener">Order on WhatsApp</a></div>
+        <div id="fallback" hidden></div>
     </dialog>
 
     <dialog id="photoDialog">
         <button onclick="$('photoDialog').close()">Close ✕</button>
-        <img id="bigphoto" alt="Product preview">
+        <h3 id="photoTitle"></h3>
+        <div class="frame"><img id="bigphoto" alt="Product preview"></div>
+        <div class="arrows"><button id="prev" aria-label="Previous photo">←</button><span id="position"></span><button id="next" aria-label="Next photo">→</button></div>
+        <div id="thumbs"></div>
+        <small>Tap photo to zoom · <a id="source" target="_blank" rel="noopener">View on Myntra</a></small>
     </dialog>
 
     <footer id="contact">
         <h2>Khushi Collection</h2>
         <p>Fashion for every celebration</p>
-        <a href="tel:+919368187066">📞 9368187066</a><br>
-        <a href="mailto:khushisharma8093@gmail.com">✉ khushisharma8093@gmail.com</a><br>
-        <a href="https://wa.me/919368187066">WhatsApp Support</a>
-        <p>Delivery in 2–3 days</p>
-        <p>Return requests within 1–2 days of delivery.</p>
-        <p>Sample photos from Pexels. Confirm price and availability before ordering.</p>
+        <a href="#shop">Browse the collection</a>
+        <p>Student demo · Product photos from Myntra. Prices are examples only.</p>
         <br>
         <p>© Khushi Collection</p>
     </footer>
 
-    <a class="whatsapp" href="https://wa.me/919368187066" target="_blank" rel="noopener">💬 WhatsApp</a>
 
-    <script src="catalog-v1.js"></script>
+    <script src="products.js"></script>
+    <script src="bill.js"></script>
     <script src="khushi.js"></script>
+    <script src="gallery.js"></script>
 </div>
 <dialog open id="account" aria-labelledby="accountTitle">
     <div class="brand">Khushi Collection</div>
     <button hidden id="dismiss" aria-label="Close">×</button>
     <h2 id="accountTitle">Log in</h2>
     <p id="notice" role="status">Checking your session…</p>
+    
     <form id="credentials" hidden>
       <label hidden id="nameRow">Your name<input id="customer" maxlength="60" autocomplete="name"></label>
       <label>Email<input type="email" id="mail" required autocomplete="username"></label>
       <label>Password<input type="password" id="pass" required autocomplete="current-password"></label>
       <button id="submitAuth">Log in</button>
       <button id="switchMode" type="button">Create account</button>
+      <button id="resetPass" type="button">Forgot password?</button>
     </form>
+    <button id="preview">Explore as guest →</button>
     <div id="member" hidden>
       <p id="identity"></p>
       <form id="profileForm">
@@ -145,29 +152,29 @@
 <dialog id="checkout" aria-labelledby="checkoutTitle">
 <button class="cross" id="backShop" aria-label="Close">×</button>
 <small>KHUSHI COLLECTION</small>
-<h2 id="checkoutTitle">Delivery details</h2>
-<form id="shipping">
+<h2 id="checkoutTitle">Demo · Use sample details</h2>
+<form id="shipping" autocomplete="off">
 <label>Full name<input name="recipient" autocomplete="name" required maxlength="80"></label>
 <label>Mobile number<input name="phone" autocomplete="tel-national" inputmode="numeric" pattern="[6-9][0-9]{9}" placeholder="10 digits" maxlength="10" required></label>
 <label>Full address, city and state<textarea name="address" autocomplete="street-address" rows="3" minlength="10" maxlength="350" required></textarea></label>
 <label>PIN code<input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}" required></label>
-<label>Payment method<select name="method" required><option value="">Choose payment</option><option value="upi">Pay by UPI after placing order</option><option value="cod">Cash on delivery</option></select></label>
+<label>Payment method<select name="method" required><option value="">Choose payment</option><option value="upi">UPI</option><option value="cod">Cash on delivery</option></select></label>
 <p id="summary"></p>
 <button id="place" class="btn">Place order</button>
 </form>
 <p id="feedback" role="status"></p>
-<div id="transfer" hidden>
-<p>UPI ID <strong>8791864043@nyes</strong>. Check the recipient in your app before paying. Pay only once.</p>
-<a class="btn" id="payNow" hidden>Pay with UPI</a>
-<p>Payment is confirmed manually by the store after receipt. Keep your transaction reference.</p>
-</div>
+<div id="payment"></div>
 </dialog>
+<dialog id="history"><button class="cross" onclick="$('history').close()">Close</button>
+<h2>My orders</h2><div id="records"></div></dialog>
+<script src="qrcode.js"></script>
 <script src="config.js"></script>
 <script src="firebase-app.js"></script>
 <script src="firebase-auth.js"></script>
 <script src="firestore.js"></script>
+<script src="backend.js"></script>
 <script src="account.js"></script>
-<script src="orders.js"></script>
+<script src="checkout.js"></script>
 </body>
 
 </html>
