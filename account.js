@@ -84,7 +84,7 @@
       try {
         if (signup) {
           const result = await auth.createUserWithEmailAndPassword(email,password);
-          await save(result.user,name);
+          if (auth.currentUser === result.user) void save(result.user,name);
         } else await auth.signInWithEmailAndPassword(email,password);
       } catch (error) {
         const messages = {

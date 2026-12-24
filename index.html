@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Khushi Collection</title>
     <link rel="stylesheet" href="khushi.css">
-</head>
+<link rel="stylesheet" href="orders.css"></head>
 
 <body class="locked">
 <div id="store" hidden>
@@ -93,7 +93,9 @@
         <h2>Shopping Bag</h2>
         <div id="lines"></div>
         <p id="total"></p>
-        <a class="btn" id="send" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <button class="btn" id="send">Checkout →</button>
+        <div id="fallback" hidden><p>Online checkout is unavailable. Please order through WhatsApp.</p>
+        <a class="btn" id="whatsappOrder" target="_blank" rel="noopener">Order on WhatsApp</a></div>
     </dialog>
 
     <dialog id="photoDialog">
@@ -116,6 +118,7 @@
 
     <a class="whatsapp" href="https://wa.me/919368187066" target="_blank" rel="noopener">💬 WhatsApp</a>
 
+    <script src="catalog-v1.js"></script>
     <script src="khushi.js"></script>
 </div>
 <dialog open id="account" aria-labelledby="accountTitle">
@@ -139,11 +142,32 @@
       <button id="exitAccount">Log out</button>
     </div>
 </dialog>
+<dialog id="checkout" aria-labelledby="checkoutTitle">
+<button class="cross" id="backShop" aria-label="Close">×</button>
+<small>KHUSHI COLLECTION</small>
+<h2 id="checkoutTitle">Delivery details</h2>
+<form id="shipping">
+<label>Full name<input name="recipient" autocomplete="name" required maxlength="80"></label>
+<label>Mobile number<input name="phone" autocomplete="tel-national" inputmode="numeric" pattern="[6-9][0-9]{9}" placeholder="10 digits" maxlength="10" required></label>
+<label>Full address, city and state<textarea name="address" autocomplete="street-address" rows="3" minlength="10" maxlength="350" required></textarea></label>
+<label>PIN code<input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}" required></label>
+<label>Payment method<select name="method" required><option value="">Choose payment</option><option value="upi">Pay by UPI after placing order</option><option value="cod">Cash on delivery</option></select></label>
+<p id="summary"></p>
+<button id="place" class="btn">Place order</button>
+</form>
+<p id="feedback" role="status"></p>
+<div id="transfer" hidden>
+<p>UPI ID <strong>8791864043@nyes</strong>. Check the recipient in your app before paying. Pay only once.</p>
+<a class="btn" id="payNow" hidden>Pay with UPI</a>
+<p>Payment is confirmed manually by the store after receipt. Keep your transaction reference.</p>
+</div>
+</dialog>
 <script src="config.js"></script>
 <script src="firebase-app.js"></script>
 <script src="firebase-auth.js"></script>
 <script src="firestore.js"></script>
 <script src="account.js"></script>
+<script src="orders.js"></script>
 </body>
 
 </html>
