@@ -73,9 +73,40 @@ $("send").onclick = async () => {
     form.elements.method.options[1].textContent =
       settings.paymentsEnabled && user && !settings.useEmulator ? "UPI" : "UPI (no transfer)";
     form.elements.recipient.value = user?.displayName || "";
-  } catch {
-    $("fallback").hidden = false;
-    $("fallback").textContent = "Checkout unavailable. No order sent. For a practice order, log out and choose Explore as guest.";
+  } catch (error) {
+    if (!user || auth.currentUser !== user || !$("cart").open) return;
+    const box = $("fallback");
+    box.hidden = false;
+    box.textContent = error.code === "permission-denied"
+      ? "Store orders are paused. Your bag is safe."
+      : "Could not connect to checkout. Retry or use this tab only.";
+    const local = document.createElement("button");
+    local.type = "button";
+    local.className = "btn";
+    local.textContent = "Try checkout in this tab";
+    box.append(local);
+    local.onclick = () => {
+      if (auth.currentUser !== user || !invoice(bag).total) return;
+      $("cart").close();
+      checkout.showModal();
+      form.hidden = true;
+      $("checkoutTitle").textContent = "Checkout in this tab";
+      $("feedback").textContent = orderSummary({items:bag}) +
+        "\nNo payment or delivery. This stays in My orders until you reload or log out. Your bag will stay unchanged.";
+      const saveLocal = document.createElement("button");
+      saveLocal.className = "btn";
+      saveLocal.type = "button";
+      saveLocal.textContent = "Save in My orders · " + money(invoice(bag).total);
+      $("payment").replaceChildren(saveLocal);
+      saveLocal.onclick = () => {
+        if (saveLocal.disabled || auth.currentUser !== user) return;
+        saveLocal.disabled = true;
+        guestOrders.unshift({items:{...bag},paid:false,method:"cod",stage:"Placed",uid:"",
+          id:"Local-"+orders.doc().id,created:firebase.firestore.Timestamp.now()});
+        checkout.close();
+        $("historyBtn").click();
+      };
+    };
   } finally {
     $("send").disabled = false;
     $("send").textContent = "Checkout →";
@@ -132,7 +163,7 @@ function showHistory(list) {
   for (const order of list) {
     const card = document.createElement("section");
     const text = document.createElement("p");
-    text.textContent = orderDate(order) + "\n" + order.id + "\n" + orderSummary(order) +
+    text.textContent = (order.uid ? "" : "This tab only · Not sent to store\n") + orderDate(order) + "\n" + order.id + "\n" + orderSummary(order) +
       "\n" + order.method.toUpperCase() + " · " + (order.paid ? "Paid" : "Unpaid");
     const path = document.createElement("ol");
     for (const stage of stages) {
@@ -143,14 +174,14 @@ function showHistory(list) {
       path.append(step);
     }
     card.append(text,path);
-    // Guest practice is local. Signed-in customers never see these controls.
+    // Only local entries have simulation controls.
     if (!order.uid && order.stage !== "Delivered") {
       const test = document.createElement("button");
       test.textContent = order.paid ? "Next shipping step" : "Simulate payment";
       test.onclick = () => {
         if (!order.paid) order.paid = true;
         else order.stage = stages[stages.indexOf(order.stage) + 1];
-        showHistory(guestOrders);
+        showHistory(list);
       };
       card.append(test);
     }
@@ -163,16 +194,23 @@ $("historyBtn").onclick = () => {
   const user = auth.currentUser;
   $("history").showModal();
   if (!user) return showHistory(guestOrders);
-  $("records").textContent = "Loading orders…";
+  if (guestOrders.length) showHistory(guestOrders);
+  else $("records").textContent = "Loading orders…";
   stopHistory = orders.where("uid","==",user.uid).onSnapshot({includeMetadataChanges:true}, snapshot => {
     if (user !== auth.currentUser || snapshot.metadata.hasPendingWrites) return;
     if (snapshot.metadata.fromCache) {
+      if (guestOrders.length) return;
       $("records").textContent = "Waiting for a connection…";
       return;
     }
     const list = snapshot.docs.map(doc => ({...doc.data(),id:doc.id}));
     list.sort((a,b) => b.created.toMillis() - a.created.toMillis());
-    showHistory(list);
-  }, () => $("records").textContent = "Cannot read orders. Check your connection and Firestore rules.");
+    showHistory([...guestOrders,...list]);
+  }, () => {
+    if (user !== auth.currentUser) return;
+    if (guestOrders.length) showHistory(guestOrders);
+    else $("records").replaceChildren();
+    $("records").append("Store history is unavailable.");
+  });
 };
 $("history").onclose = () => { if (stopHistory) stopHistory(); };
