@@ -28,6 +28,7 @@ $("preview").onclick = () => {
 function paymentOptions(box, order) {
   if (order.paid || order.method !== "upi") return;
   const total = invoice(order.items).total;
+  if (total === null) return;
   const info = document.createElement("p");
   box.append(info);
   if (!settings.paymentsEnabled || settings.useEmulator || !order.uid) {

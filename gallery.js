@@ -4,7 +4,8 @@ let photoIndex = 0;
 const viewer = $("photoDialog");
 
 function openGallery(id) {
-    currentProduct = products[id];
+    currentProduct = productById(id);
+    if (!currentProduct) return;
     $("photoTitle").textContent = currentProduct.name;
     $("source").href = currentProduct.source;
     $("thumbs").replaceChildren();

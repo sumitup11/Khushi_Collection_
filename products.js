@@ -1,6 +1,8 @@
+// Permanent IDs match existing order and cart keys. Never change or reuse an ID.
 // Edit names, prices and photos here. Use the same product codes.
 const products = [
   {
+    "id": 0,
     "name": "Black Saree",
     "cat": "Saree",
     "price": 699,
@@ -15,6 +17,7 @@ const products = [
     "title": "KALINI Ethnic Motifs Printed Saree"
   },
   {
+    "id": 1,
     "name": "Purple Saree",
     "cat": "Saree",
     "price": 724,
@@ -29,6 +32,7 @@ const products = [
     "title": "Sangria Embellished Embroidered Sequinned Sarees With Unstitched Blouse Piece"
   },
   {
+    "id": 2,
     "name": "Nude Saree",
     "cat": "Saree",
     "price": 749,
@@ -43,6 +47,7 @@ const products = [
     "title": "Anouk Embellished Sequinned Net Saree"
   },
   {
+    "id": 3,
     "name": "Green Saree",
     "cat": "Saree",
     "price": 774,
@@ -57,6 +62,7 @@ const products = [
     "title": "Festive Look Satin Kanjeevaram Saree"
   },
   {
+    "id": 4,
     "name": "Champagne Saree",
     "cat": "Saree",
     "price": 799,
@@ -71,6 +77,7 @@ const products = [
     "title": "DIVASTRI Embellished Sequinned Silk Blend Saree"
   },
   {
+    "id": 5,
     "name": "Gold Saree",
     "cat": "Saree",
     "price": 824,
@@ -85,6 +92,7 @@ const products = [
     "title": "Anouk Embellished Embroidered Satin Heavy Work Saree"
   },
   {
+    "id": 6,
     "name": "Pink Saree",
     "cat": "Saree",
     "price": 849,
@@ -99,6 +107,7 @@ const products = [
     "title": "HESVI Ethnic Motifs Zari Heavy Work Saree"
   },
   {
+    "id": 7,
     "name": "Black Saree 8",
     "cat": "Saree",
     "price": 874,
@@ -113,6 +122,7 @@ const products = [
     "title": "ARKIA Floral Poly Crepe Saree"
   },
   {
+    "id": 8,
     "name": "Red Saree",
     "cat": "Saree",
     "price": 899,
@@ -127,6 +137,7 @@ const products = [
     "title": "DESH BIDESH Paisley Pure Cotton Jamdani Saree"
   },
   {
+    "id": 9,
     "name": "Maroon Saree",
     "cat": "Saree",
     "price": 924,
@@ -141,6 +152,7 @@ const products = [
     "title": "Kalista Embellished Embellished Zari Sequinned Satin Saree"
   },
   {
+    "id": 10,
     "name": "White Saree",
     "cat": "Saree",
     "price": 949,
@@ -155,6 +167,7 @@ const products = [
     "title": "DESH BIDESH Floral Saree"
   },
   {
+    "id": 11,
     "name": "Beige Saree",
     "cat": "Saree",
     "price": 974,
@@ -169,6 +182,7 @@ const products = [
     "title": "Shreevally Floral Embroidered Organza Designer Saree"
   },
   {
+    "id": 12,
     "name": "Lavender Saree",
     "cat": "Saree",
     "price": 999,
@@ -183,6 +197,7 @@ const products = [
     "title": "Shriyangan Woven Design Zari Art Silk Kanjeevaram Saree"
   },
   {
+    "id": 13,
     "name": "Navy Blue Saree",
     "cat": "Saree",
     "price": 1024,
@@ -197,6 +212,7 @@ const products = [
     "title": "DESH BIDESH Woven Design Zari Pure Cotton Handloom Taant Saree"
   },
   {
+    "id": 14,
     "name": "Burgundy Saree",
     "cat": "Saree",
     "price": 1049,
@@ -211,6 +227,7 @@ const products = [
     "title": "Sangria Woven Design Saree With Blouse Piece"
   },
   {
+    "id": 15,
     "name": "Cream Saree",
     "cat": "Saree",
     "price": 1074,
@@ -225,6 +242,7 @@ const products = [
     "title": "HK TEX Embellished Embroidered Silk Blend Designer Saree"
   },
   {
+    "id": 16,
     "name": "Mauve Saree",
     "cat": "Saree",
     "price": 1099,
@@ -239,6 +257,7 @@ const products = [
     "title": "Embellished Party Wear Pure Chiffon Heavy Work Saree with Matching Blouse"
   },
   {
+    "id": 17,
     "name": "Pink Saree 18",
     "cat": "Saree",
     "price": 1124,
@@ -253,6 +272,7 @@ const products = [
     "title": "Jehan sarees Floral Linen Blend Saree"
   },
   {
+    "id": 18,
     "name": "Green Saree 19",
     "cat": "Saree",
     "price": 1149,
@@ -267,6 +287,7 @@ const products = [
     "title": "House Of Pataudi Art Silk Zari Kanjivaram Saree With Unstitched Blouse Piece"
   },
   {
+    "id": 19,
     "name": "Maroon Saree 20",
     "cat": "Saree",
     "price": 1174,
@@ -281,6 +302,7 @@ const products = [
     "title": "TILFELLE Zari Satin Banarasi Saree"
   },
   {
+    "id": 20,
     "name": "Rust Kurti",
     "cat": "Kurti",
     "price": 299,
@@ -295,6 +317,7 @@ const products = [
     "title": "VISHVA FASHION Cotton V Neck Short Kurti"
   },
   {
+    "id": 21,
     "name": "Black Kurti",
     "cat": "Kurti",
     "price": 324,
@@ -309,6 +332,7 @@ const products = [
     "title": "fillwork Women Embellished Square Neck Sequinned Sequinned Kurti"
   },
   {
+    "id": 22,
     "name": "Navy Blue Kurti",
     "cat": "Kurti",
     "price": 349,
@@ -323,6 +347,7 @@ const products = [
     "title": "KALINI Women Solid Denim Kurti"
   },
   {
+    "id": 23,
     "name": "Yellow Kurti",
     "cat": "Kurti",
     "price": 374,
@@ -337,6 +362,7 @@ const products = [
     "title": "Anouk Rustic Ethnic Motifs Printed V-Neck Pure Cotton Kurti"
   },
   {
+    "id": 24,
     "name": "Pink Kurti",
     "cat": "Kurti",
     "price": 399,
@@ -351,6 +377,7 @@ const products = [
     "title": "VISHVA FASHION Women Cotton Kurti"
   },
   {
+    "id": 25,
     "name": "Black Kurti 6",
     "cat": "Kurti",
     "price": 424,
@@ -365,6 +392,7 @@ const products = [
     "title": "Sangria Floral Printed V-Neck Tiered Kurti"
   },
   {
+    "id": 26,
     "name": "Brown Kurti",
     "cat": "Kurti",
     "price": 449,
@@ -379,6 +407,7 @@ const products = [
     "title": "STYLE PREZONE Floral Embroidered Thread Work Thread Work Kurti"
   },
   {
+    "id": 27,
     "name": "Rust Kurti 8",
     "cat": "Kurti",
     "price": 474,
@@ -393,6 +422,7 @@ const products = [
     "title": "Label Tu Hai Ethnic Motifs Woven Design V-Neck Flared Sleeves Kurti"
   },
   {
+    "id": 28,
     "name": "Pink Kurti 9",
     "cat": "Kurti",
     "price": 499,
@@ -407,6 +437,7 @@ const products = [
     "title": "MASAKALI Leheriya Printed V-Neck Kurti"
   },
   {
+    "id": 29,
     "name": "Green Kurti",
     "cat": "Kurti",
     "price": 524,
@@ -421,6 +452,7 @@ const products = [
     "title": "AAFAMI V-Neck Pure Cotton Kurti"
   },
   {
+    "id": 30,
     "name": "Navy Blue Kurti 11",
     "cat": "Kurti",
     "price": 549,
@@ -435,6 +467,7 @@ const products = [
     "title": "SHIRTZONE Floral Printed Square Neck Pure Cotton Kurti"
   },
   {
+    "id": 31,
     "name": "Lavender Kurti",
     "cat": "Kurti",
     "price": 574,
@@ -449,6 +482,7 @@ const products = [
     "title": "all about you Embroidered Thread Work Pure Cotton Blend Thread Work Pleated Kurti"
   },
   {
+    "id": 32,
     "name": "Red Kurti",
     "cat": "Kurti",
     "price": 599,
@@ -463,6 +497,7 @@ const products = [
     "title": "Sangria Botanical Printed V-Neck Pure Cotton Blend Kurti"
   },
   {
+    "id": 33,
     "name": "Off White Kurti",
     "cat": "Kurti",
     "price": 624,
@@ -477,6 +512,7 @@ const products = [
     "title": "JAHIDA COMFORT WITH STYLE Floral Printed Square Neck Pure Cotton Kurti"
   },
   {
+    "id": 34,
     "name": "Blue Kurti",
     "cat": "Kurti",
     "price": 649,
@@ -491,6 +527,7 @@ const products = [
     "title": "Anouk Floral Embroidered V-Neck Thread Work Liva Blend Thread Work Kurti"
   },
   {
+    "id": 35,
     "name": "Maroon Kurti",
     "cat": "Kurti",
     "price": 674,
@@ -505,6 +542,7 @@ const products = [
     "title": "NANDANI TEXTILE Ethnic Motifs Printed V-Neck Pure Cotton Blend Anarkali Kurti"
   },
   {
+    "id": 36,
     "name": "Black Kurti 17",
     "cat": "Kurti",
     "price": 699,
@@ -519,6 +557,7 @@ const products = [
     "title": "Qazmi Kashmiri Aari Work Viscose Rayon A-Line Flared Kurti"
   },
   {
+    "id": 37,
     "name": "Blue Kurti 18",
     "cat": "Kurti",
     "price": 724,
@@ -533,6 +572,7 @@ const products = [
     "title": "FANESHMA Floral Printed Square Neck Pure Cotton Kurti"
   },
   {
+    "id": 38,
     "name": "Maroon Kurti 19",
     "cat": "Kurti",
     "price": 749,
@@ -547,6 +587,7 @@ const products = [
     "title": "KURVEE Floral Printed Square Neck Pure Cotton Kurti"
   },
   {
+    "id": 39,
     "name": "Pink Kurti 20",
     "cat": "Kurti",
     "price": 774,
@@ -561,6 +602,7 @@ const products = [
     "title": "HERE&NOW Ethnic Motifs Printed V-Neck Pure Cotton Blend Kurti"
   },
   {
+    "id": 40,
     "name": "Lavender Lehenga",
     "cat": "Lehenga",
     "price": 1499,
@@ -575,6 +617,7 @@ const products = [
     "title": "Sangria Embroidered Ready to Wear Lehenga & Blouse With Dupatta"
   },
   {
+    "id": 41,
     "name": "Gold Lehenga",
     "cat": "Lehenga",
     "price": 1524,
@@ -589,6 +632,7 @@ const products = [
     "title": "SWAMI STUDIO  Semi Stitched Lehenga Choli With Dupatta Set Gold Maroon"
   },
   {
+    "id": 42,
     "name": "Off White Lehenga",
     "cat": "Lehenga",
     "price": 1549,
@@ -603,6 +647,7 @@ const products = [
     "title": "SIDDESHWARY FAB Embroidered Sequinned Semi-Stitched Lehenga & Blouse With Dupatta"
   },
   {
+    "id": 43,
     "name": "Pink Lehenga",
     "cat": "Lehenga",
     "price": 1574,
@@ -617,6 +662,7 @@ const products = [
     "title": "REELOVE FACTORY Embroidered Semi-Stitched Lehenga & Unstitched Blouse With Dupatta"
   },
   {
+    "id": 44,
     "name": "Blue Lehenga",
     "cat": "Lehenga",
     "price": 1599,
@@ -631,6 +677,7 @@ const products = [
     "title": "Sangria Printed Ready To Wear Lehenga & Blouse With Dupatta"
   },
   {
+    "id": 45,
     "name": "Pink Lehenga 6",
     "cat": "Lehenga",
     "price": 1624,
@@ -645,6 +692,7 @@ const products = [
     "title": "MADHURAM Embroidered Ready To Wear V-Neck Lehenga & Choli"
   },
   {
+    "id": 46,
     "name": "Mauve Lehenga",
     "cat": "Lehenga",
     "price": 1649,
@@ -659,6 +707,7 @@ const products = [
     "title": "Sangria Foil Print Ready to Wear Lehenga & Blouse With Dupatta"
   },
   {
+    "id": 47,
     "name": "Yellow Lehenga",
     "cat": "Lehenga",
     "price": 1674,
@@ -673,6 +722,7 @@ const products = [
     "title": "REELOVE FACTORY Embroidered Semi-Stitched Lehenga & Unstitched Blouse With Dupatta"
   },
   {
+    "id": 48,
     "name": "Mustard Lehenga",
     "cat": "Lehenga",
     "price": 1699,
@@ -687,6 +737,7 @@ const products = [
     "title": "Closin Embroidered Thread Work Ready to Wear Lehenga & Unstitched Blouse With Dupatta"
   },
   {
+    "id": 49,
     "name": "Navy Blue Lehenga",
     "cat": "Lehenga",
     "price": 1724,
@@ -701,6 +752,7 @@ const products = [
     "title": "MADHURAM Embroidered Ready to Wear Lehenga & Top"
   },
   {
+    "id": 50,
     "name": "Pink Lehenga 11",
     "cat": "Lehenga",
     "price": 1749,
@@ -715,6 +767,7 @@ const products = [
     "title": "SHAVIDR ENTERPRISE Block Print Ready to Wear Lehenga & Unstitched Blouse With Dupatta"
   },
   {
+    "id": 51,
     "name": "Orange Lehenga",
     "cat": "Lehenga",
     "price": 1774,
@@ -729,6 +782,7 @@ const products = [
     "title": "BLUSH STREET Embroidered Semi-Stitched Lehenga & Unstitched Blouse With Dupatta"
   },
   {
+    "id": 52,
     "name": "Teal Lehenga",
     "cat": "Lehenga",
     "price": 1799,
@@ -743,6 +797,7 @@ const products = [
     "title": "MADHURAM Embroidered Ready to Wear Lehenga &"
   },
   {
+    "id": 53,
     "name": "Cream Lehenga",
     "cat": "Lehenga",
     "price": 1824,
@@ -757,6 +812,7 @@ const products = [
     "title": "DRIP CHOWK Semi-Stitched Lehenga & Unstitched Blouse With Dupatta"
   },
   {
+    "id": 54,
     "name": "White Lehenga",
     "cat": "Lehenga",
     "price": 1849,
@@ -771,6 +827,7 @@ const products = [
     "title": "BAESD Embroidered Mirror Work Semi-Stitched Lehenga & Unstitched Blouse With Dupatta"
   },
   {
+    "id": 55,
     "name": "Pink Lehenga 16",
     "cat": "Lehenga",
     "price": 1874,
@@ -785,6 +842,7 @@ const products = [
     "title": "IVARIS Ready to Wear Lehenga & Unstitched Blouse With Dupatta"
   },
   {
+    "id": 56,
     "name": "Cream Lehenga 17",
     "cat": "Lehenga",
     "price": 1899,
@@ -799,6 +857,7 @@ const products = [
     "title": "Fabcartz Embroidered Semi-Stitched Silk Lehenga & Unstitched Blouse With Dupatta"
   },
   {
+    "id": 57,
     "name": "Pink Lehenga 18",
     "cat": "Lehenga",
     "price": 1924,
@@ -813,6 +872,7 @@ const products = [
     "title": "NANCY DESIGNER Embroidered Thread Work Ready to Wear Lehenga & Blouse With Dupatta"
   },
   {
+    "id": 58,
     "name": "Maroon Lehenga",
     "cat": "Lehenga",
     "price": 1949,
@@ -827,6 +887,7 @@ const products = [
     "title": "BAESD Embroidered Semi-Stitched Lehenga & Unstitched Blouse With Dupatta"
   },
   {
+    "id": 59,
     "name": "Cream Lehenga 20",
     "cat": "Lehenga",
     "price": 1974,
@@ -841,6 +902,7 @@ const products = [
     "title": "MADHURAM Embroidered Thread Work Ready to Wear Lehenga &"
   },
   {
+    "id": 60,
     "name": "Gold Jewellery",
     "cat": "Jewellery",
     "price": 149,
@@ -855,6 +917,7 @@ const products = [
     "title": "Sangria Gold-Plated American Diamond Necklace and Earrings"
   },
   {
+    "id": 61,
     "name": "Gold Jewellery 2",
     "cat": "Jewellery",
     "price": 174,
@@ -869,6 +932,7 @@ const products = [
     "title": "DIVASTRI Gold Plated American Diamond Studded Jewellery Set"
   },
   {
+    "id": 62,
     "name": "Multi Jewellery",
     "cat": "Jewellery",
     "price": 199,
@@ -883,6 +947,7 @@ const products = [
     "title": "VIVANTA DESIGN Gold-Plated Temple Cubic Zirconia Necklace and Earrings"
   },
   {
+    "id": 63,
     "name": "Gold Jewellery 4",
     "cat": "Jewellery",
     "price": 224,
@@ -897,6 +962,7 @@ const products = [
     "title": "Zaveri Pearls Gold-Plated Meenakari Kundan-Studded & Beaded Jewellery Set"
   },
   {
+    "id": 64,
     "name": "Gold Jewellery 5",
     "cat": "Jewellery",
     "price": 249,
@@ -911,6 +977,7 @@ const products = [
     "title": "Sangria Gold-Plated American Diamond Necklace and Earrings"
   },
   {
+    "id": 65,
     "name": "Gold Jewellery 6",
     "cat": "Jewellery",
     "price": 274,
@@ -925,6 +992,7 @@ const products = [
     "title": "DURATI Gold-Plated Choker Stone Studded & Beaded Necklace and Earrings"
   },
   {
+    "id": 66,
     "name": "Gold Jewellery 7",
     "cat": "Jewellery",
     "price": 299,
@@ -939,6 +1007,7 @@ const products = [
     "title": "Talish Gold-Plated American Diamond Necklace and Earrings"
   },
   {
+    "id": 67,
     "name": "Purple Jewellery",
     "cat": "Jewellery",
     "price": 324,
@@ -953,6 +1022,7 @@ const products = [
     "title": "Stella Bella Gold-Plated Crystals"
   },
   {
+    "id": 68,
     "name": "Silver Jewellery",
     "cat": "Jewellery",
     "price": 349,
@@ -967,6 +1037,7 @@ const products = [
     "title": "DressBerry Silver-Plated CZ-Studded Jewellery Set"
   },
   {
+    "id": 69,
     "name": "Gold Jewellery 10",
     "cat": "Jewellery",
     "price": 374,
@@ -981,6 +1052,7 @@ const products = [
     "title": "Zaveri Pearls Gold-Plated Austrian Diamond-Studded Jewellery Set"
   },
   {
+    "id": 70,
     "name": "Green Jewellery",
     "cat": "Jewellery",
     "price": 399,
@@ -995,6 +1067,7 @@ const products = [
     "title": "Zaveri Pearls Kundan-Studded & Beaded Jewellery Set"
   },
   {
+    "id": 71,
     "name": "White Jewellery",
     "cat": "Jewellery",
     "price": 424,
@@ -1009,6 +1082,7 @@ const products = [
     "title": "FAB CREATIONS Gold-Plated Kundan Necklace and Earrings"
   },
   {
+    "id": 72,
     "name": "Gold Jewellery 13",
     "cat": "Jewellery",
     "price": 449,
@@ -1023,6 +1097,7 @@ const products = [
     "title": "Rubans 22K Gold-Plated Emerald Green Stone Studded Choker Necklace Set with Gold Beads"
   },
   {
+    "id": 73,
     "name": "Gold Jewellery 14",
     "cat": "Jewellery",
     "price": 474,
@@ -1037,6 +1112,7 @@ const products = [
     "title": "Zaveri Pearls Set Of 2 Gold-Plated Stone Studded Jewellery Sets"
   },
   {
+    "id": 74,
     "name": "Gold Jewellery 15",
     "cat": "Jewellery",
     "price": 499,
@@ -1051,6 +1127,7 @@ const products = [
     "title": "DIVASTRI Gold Plated American Diamond Studded Jewellery Set"
   },
   {
+    "id": 75,
     "name": "Gold Jewellery 16",
     "cat": "Jewellery",
     "price": 524,
@@ -1065,6 +1142,7 @@ const products = [
     "title": "Rubans 22K Gold-Plated Brass Emerald Ruby Pink Kundan & CZ Stone Traditional Necklace Set"
   },
   {
+    "id": 76,
     "name": "Gold Jewellery 17",
     "cat": "Jewellery",
     "price": 549,
@@ -1079,6 +1157,7 @@ const products = [
     "title": "Neelayaa 22k Gold-plated Cubic Zirconia Stone Studded Jewellery Set"
   },
   {
+    "id": 77,
     "name": "White Jewellery 18",
     "cat": "Jewellery",
     "price": 574,
@@ -1093,6 +1172,7 @@ const products = [
     "title": "VAYU JEWELLERY Silver-Plated Layered Stone-Studded Necklace and Earrings"
   },
   {
+    "id": 78,
     "name": "Gold Jewellery 79",
     "cat": "Jewellery",
     "price": 599,
@@ -1107,6 +1187,7 @@ const products = [
     "title": "IXIA by GIVA Gold-Plated Necklace and Earrings"
   },
   {
+    "id": 79,
     "name": "Gold Jewellery 20",
     "cat": "Jewellery",
     "price": 624,
@@ -1121,6 +1202,7 @@ const products = [
     "title": "Anouk Gold-Plated Kundan Jewellery Set"
   },
   {
+    "id": 80,
     "name": "Pink Bag",
     "cat": "Bag",
     "price": 349,
@@ -1135,6 +1217,7 @@ const products = [
     "title": "Mast & Harbour Oversized Zip Detail Shopper Tote Bag"
   },
   {
+    "id": 81,
     "name": "Black Bag",
     "cat": "Bag",
     "price": 374,
@@ -1149,6 +1232,7 @@ const products = [
     "title": "Puma Academy Portable Bag"
   },
   {
+    "id": 82,
     "name": "Black Bag 3",
     "cat": "Bag",
     "price": 399,
@@ -1163,6 +1247,7 @@ const products = [
     "title": "Goatter Textured Zip Detail Leather Structured Sling Bag"
   },
   {
+    "id": 83,
     "name": "Brown Bag",
     "cat": "Bag",
     "price": 424,
@@ -1177,6 +1262,7 @@ const products = [
     "title": "ZOUK Mandala Ethnic Motifs Printed Synthetic Leather Structured Sling Bag"
   },
   {
+    "id": 84,
     "name": "Blue Bag",
     "cat": "Bag",
     "price": 449,
@@ -1191,6 +1277,7 @@ const products = [
     "title": "ZOUK Flomotif Floral Leather Printed Adjustable Strap Zip Detail Structured Sling Bag"
   },
   {
+    "id": 85,
     "name": "Grey Bag",
     "cat": "Bag",
     "price": 474,
@@ -1205,6 +1292,7 @@ const products = [
     "title": "ADIDAS Brand Logo Crossbody Bag"
   },
   {
+    "id": 86,
     "name": "Brown Bag 7",
     "cat": "Bag",
     "price": 499,
@@ -1219,6 +1307,7 @@ const products = [
     "title": "HERE&NOW Textured"
   },
   {
+    "id": 87,
     "name": "Black Bag 8",
     "cat": "Bag",
     "price": 524,
@@ -1233,6 +1322,7 @@ const products = [
     "title": "ADIDAS Brand Logo Crossbody Bag"
   },
   {
+    "id": 88,
     "name": "Cream Bag",
     "cat": "Bag",
     "price": 549,
@@ -1247,6 +1337,7 @@ const products = [
     "title": "uppercase Cubo Crossbody Sling Bag with Multipocket and Adjustable Straps"
   },
   {
+    "id": 89,
     "name": "Pink Bag 10",
     "cat": "Bag",
     "price": 574,
@@ -1261,6 +1352,7 @@ const products = [
     "title": "MOKOBARA Unisex The Aisle Crossbody  Aerology Nylon Casual Small Pink"
   },
   {
+    "id": 90,
     "name": "Brown Bag 11",
     "cat": "Bag",
     "price": 599,
@@ -1275,6 +1367,7 @@ const products = [
     "title": "Mast & Harbour Oversized Zip Detail Structured Tote Bag"
   },
   {
+    "id": 91,
     "name": "Cream Bag 12",
     "cat": "Bag",
     "price": 624,
@@ -1289,6 +1382,7 @@ const products = [
     "title": "Exotic Solid Detachable Strap Structured Handheld Bag"
   },
   {
+    "id": 92,
     "name": "Green Bag",
     "cat": "Bag",
     "price": 649,
@@ -1303,6 +1397,7 @@ const products = [
     "title": "Bag Pepper"
   },
   {
+    "id": 93,
     "name": "Off White Bag",
     "cat": "Bag",
     "price": 674,
@@ -1317,6 +1412,7 @@ const products = [
     "title": "SWISS MILITARY Textured Regular Zip Closure Sling Bag"
   },
   {
+    "id": 94,
     "name": "Black Bag 15",
     "cat": "Bag",
     "price": 699,
@@ -1331,6 +1427,7 @@ const products = [
     "title": "ZOUK Taj Guldasta Floral Jute Water Resistant Shopper Tote Bag"
   },
   {
+    "id": 95,
     "name": "Black Bag 16",
     "cat": "Bag",
     "price": 724,
@@ -1345,6 +1442,7 @@ const products = [
     "title": "ADIDAS Textured Handbags"
   },
   {
+    "id": 96,
     "name": "Black Bag 17",
     "cat": "Bag",
     "price": 749,
@@ -1359,6 +1457,7 @@ const products = [
     "title": "Bewakoof Lost Structured Sling Bag"
   },
   {
+    "id": 97,
     "name": "Black Bag 18",
     "cat": "Bag",
     "price": 774,
@@ -1373,6 +1472,7 @@ const products = [
     "title": "BAG-AGE Sling Bag"
   },
   {
+    "id": 98,
     "name": "Maroon Bag",
     "cat": "Bag",
     "price": 799,
@@ -1387,6 +1487,7 @@ const products = [
     "title": "Lino Perros Structured Sling Bag"
   },
   {
+    "id": 99,
     "name": "Black Bag 20",
     "cat": "Bag",
     "price": 824,

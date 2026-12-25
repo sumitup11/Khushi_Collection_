@@ -22,10 +22,10 @@ try {
     bag = JSON.parse(localStorage[storageKey+".bag"] || "{}");
 } catch (error) { }
 
-likes = Array.isArray(likes) ? [...new Set(likes.filter(id => Number.isInteger(id) && products[id]))] : [];
+likes = Array.isArray(likes) ? [...new Set(likes.filter(id => Number.isInteger(id) && productById(id)))] : [];
 bag = Object.fromEntries(Object.entries(bag || {}).filter(([key, qty]) => {
     const [id, size] = key.split(":");
-    const p = products[id];
+    const p = productById(id);
     return p && key === p.id + ":" + size && sizes(p).includes(size) && Number.isSafeInteger(qty) && qty > 0 && qty <= 99;
 }));
     render();
@@ -143,7 +143,7 @@ function showBag() {
 
     for (const [key, qty] of Object.entries(bag)) {
         const [id, size] = key.split(":");
-        const p = products[id];
+        const p = productById(id);
         if (!p) continue;
         sum += p.price * qty;
 
