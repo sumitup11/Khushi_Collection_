@@ -86,7 +86,7 @@ $("send").onclick = async () => {
     $("place").textContent = (user ? "Place order · " : "Try checkout · ") + money(bill.total);
     form.elements.method.options[1].textContent =
       settings.paymentsEnabled && user && !settings.useEmulator ? "UPI" : "UPI (no transfer)";
-    form.elements.recipient.value = user?.displayName || "";
+    prepareDelivery(user);
   } catch (error) {
     if (!user || auth.currentUser !== user || !$("cart").open) return;
     const box = $("fallback");

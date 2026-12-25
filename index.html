@@ -23,6 +23,12 @@
     .info .enquiry:hover, .info .enquiry:focus-visible { text-decoration: underline; }
 .availability:not(:empty){display:block;margin-top:8px;font-weight:bold}
 .info button:disabled{opacity:.7;cursor:not-allowed}
+    #addressEditor label {display:block;margin:12px 0}
+    #addressEditor input, #addressEditor textarea {display:block;width:100%;margin-top:5px;padding:10px;font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:10px}
+    #addressEditor textarea {min-height:80px}
+    #addressEditor button, #saveDelivery {margin:5px 0;min-height:40px}
+    #addressEditor p, #deliveryStatus {font-size:14px;line-height:1.5;margin-top:8px}
+    #addressEditor [hidden], #addressOptions[hidden] {display:none!important}
 </style>
 </head>
 
@@ -174,8 +180,19 @@
         <label>Display name<input id="nickname" required maxlength="60"></label>
         <button>Save name</button>
       </form>
+      <button id="manageAddress" type="button">Delivery address</button>
       <button id="exitAccount">Log out</button>
     </div>
+</dialog>
+<dialog id="addressEditor" aria-labelledby="addressHeading">
+  <button type="button" id="closeAddress" class="cross" aria-label="Close">×</button>
+  <h2 id="addressHeading">Delivery address</h2>
+  <form id="addressForm" autocomplete="off">
+    <div id="addressFields"></div>
+    <button type="submit" class="btn" id="storeAddress">Save address</button>
+    <button type="button" id="deleteAddress" hidden>Delete address</button>
+  </form>
+  <p id="addressStatus" role="status"></p>
 </dialog>
 <dialog id="checkout" aria-labelledby="checkoutTitle">
 <button class="cross" id="backShop" aria-label="Close">×</button>
@@ -186,6 +203,10 @@
 <label>Mobile number<input name="phone" autocomplete="tel-national" inputmode="numeric" pattern="[6-9][0-9]{9}" placeholder="10 digits" maxlength="10" required></label>
 <label>Full address, city and state<textarea name="address" autocomplete="street-address" rows="3" minlength="10" maxlength="350" required></textarea></label>
 <label>PIN code<input name="pin" inputmode="numeric" autocomplete="postal-code" maxlength="6" pattern="[1-9][0-9]{5}" required></label>
+<div id="addressOptions" hidden>
+  <button id="saveDelivery" type="button">Save address</button>
+  <p id="deliveryStatus" role="status"></p>
+</div>
 <label>Payment method<select name="method" required><option value="">Choose payment</option><option value="upi">UPI</option><option value="cod">Cash on delivery</option></select></label>
 <p id="summary"></p>
 <button id="place" class="btn">Place order</button>
@@ -204,7 +225,8 @@
 <script src="requests.js"></script>
 <script src="stock.js?v=8"></script>
 <script src="account.js"></script>
-<script src="checkout.js?v=8"></script>
+<script src="address.js"></script>
+<script src="checkout.js?v=9"></script>
 </body>
 
 </html>

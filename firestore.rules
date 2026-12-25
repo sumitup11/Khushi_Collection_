@@ -1,6 +1,22 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // A single optional address per account. Even the store owner cannot list these.
+    match /deliveryAddresses/{uid} {
+      function mine() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function validAddress(a) {
+        return a.keys().hasOnly(['recipient','phone','address','pin'])
+          && a.recipient is string && a.recipient.size() > 0 && a.recipient.size() <= 80
+          && a.phone is string && a.phone.matches('[6-9][0-9]{9}')
+          && a.address is string && a.address.size() >= 10 && a.address.size() <= 350
+          && a.pin is string && a.pin.matches('[1-9][0-9]{5}');
+      }
+      allow get, delete: if mine();
+      allow create, update: if mine() && validAddress(request.resource.data);
+    }
+
     match /users/{uid} {
       function owner() {
         return request.auth != null && request.auth.uid == uid;
