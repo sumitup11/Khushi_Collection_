@@ -1,0 +1,26 @@
+@import "khushi.css";
+@import "orders.css";
+@import "studio.css";
+
+[hidden]{display:none!important}.desk button{touch-action:manipulation}.desk .ticket{content-visibility:auto;contain-intrinsic-size:auto 340px}
+
+body.desk{max-width:1230px;padding:30px;background:#fff7f1;color:#51142c;font:16px/1.5 Arial,sans-serif}
+#brand{font:bold 33px/1.5 Georgia,serif;border-bottom:1px solid #dfc9c5;padding-bottom:23px}
+#access{background:white;border:1px solid #f3d2ca;border-radius:24px;margin:67px auto 0;max-width:585px;padding:27px;font:24px/1.5 Arial,sans-serif}
+#access h2{font:bold 48px/1.2 Georgia,serif;margin:38px 0 40px}
+#signin label{font:inherit;margin:0 0 24px}
+#signin input,#signin button{display:block;width:100%;height:66px;font:inherit;border:1px solid #e9c5c1;border-radius:16px;padding:0 18px;margin:9px 0 0;background:white;color:#171016}
+#signin button{background:#621634;color:white;cursor:pointer;margin:0}
+#signin button:hover{background:#491129}
+#access:not([hidden])+#status{text-align:center;font-size:24px;margin:8px auto}
+@media(max-width:680px),(max-height:750px){
+body.desk{padding:20px}#brand{font-size:24px;padding-bottom:15px}#access{margin-top:40px;padding:20px;font-size:17px;max-width:410px}#access h2{font-size:32px;margin:18px 0 24px}#signin label{margin-bottom:16px}#signin input,#signin button{height:48px;border-radius:10px}#access:not([hidden])+#status{font-size:16px}}
+
+#panel .ticket { background:#fff; color:#51142c }
+#panel .controls { flex-wrap:wrap }
+#panel .controls label { min-width:0 }
+#panel .ticket button { min-height:44px; margin:6px 6px 0 0 }
+#panel .metrics strong { overflow-wrap:anywhere }
+#panel #more { margin:20px auto }
+#logout { position:sticky; top:8px; z-index:2 }
+@media(max-width:480px){ #brand{font-size:19px} #logout{padding:8px} }

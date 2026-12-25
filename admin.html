@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Khushi Collection · Orders</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="desk">
+<button id="logout" class="cross" hidden>Log out</button>
+<div id="brand">Khushi Collection</div>
+<section id="access" hidden>
+<h2>Owner login</h2>
+<form id="signin">
+<label>Email<input type="email" id="email" autocomplete="username" required>
+</label>
+<label>Password<input type="password" id="password" autocomplete="current-password" required>
+</label>
+<button class="btn">View orders</button>
+</form>
+</section>
+<p id="status" role="status">Checking access…</p>
+<div id="panel" hidden>
+<button id="refresh">Refresh</button>
+<p>Newest first · Search, filters and totals cover loaded orders.</p>
+<p>Browser totals are unverified. Check prices and payment before shipping. Totals exclude legacy estimates and invalid receipts.</p><div class="metrics">
+<div>Orders<strong id="number">
+</strong>
+</div>
+<div>Paid<strong id="paid">
+</strong>
+</div>
+<div>Unpaid<strong id="unpaid">
+</strong>
+</div>
+</div>
+<div class="controls">
+<label>Search<input id="query" type="search" placeholder="Order ID, customer or phone">
+</label>
+<label>Filter<select id="filter">
+<option value="">All orders</option>
+<option>Paid</option>
+<option>Unpaid</option>
+<option>UPI</option>
+<option>COD</option>
+<option>Placed</option>
+<option>Packed</option>
+<option>Shipped</option>
+<option>Delivered</option>
+</select>
+</label>
+</div>
+<div id="results">
+</div>
+<button id="more" class="btn" hidden>Load 25 more</button>
+</div>
+<script src="products.js"></script>
+<script src="bill.js"></script>
+<script src="config.js"></script>
+<script src="firebase-app.js"></script>
+<script src="firebase-auth.js"></script>
+<script src="firestore.js"></script>
+<script src="backend.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
