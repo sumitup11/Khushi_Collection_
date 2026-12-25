@@ -79,6 +79,55 @@ service cloud.firestore {
 
     // Customers may query only their own orders using a uid equality filter.
     match /shop100/snapshotsV3 { allow get: if request.auth != null; }
+    // Inventory is public. Customer data and the order pointer stay private.
+    function inventoryPath() {
+      return /databases/$(database)/documents/inventory100/available;
+    }
+    function pointerPath() {
+      return /databases/$(database)/documents/inventory100/reservation;
+    }
+    function newPurchase(id) {
+      let path = /databases/$(database)/documents/orders100/$(id);
+      return request.auth != null && id.matches('[a-zA-Z0-9]{20}')
+        && !exists(path) && getAfter(path).data.uid == request.auth.uid;
+    }
+    function deducted(before, after, items, key) {
+      return after[key] is int && after[key] >= 0 && after[key] == before[key] - items[key];
+    }
+    function exactDeduction(items, before, after) {
+      let keys = items.keys();
+      let n = items.size();
+      return n <= 12 && after.diff(before).affectedKeys().hasOnly(keys)
+        && (n <= 0 || deducted(before, after, items, keys[0]))
+        && (n <= 1 || deducted(before, after, items, keys[1]))
+        && (n <= 2 || deducted(before, after, items, keys[2]))
+        && (n <= 3 || deducted(before, after, items, keys[3]))
+        && (n <= 4 || deducted(before, after, items, keys[4]))
+        && (n <= 5 || deducted(before, after, items, keys[5]))
+        && (n <= 6 || deducted(before, after, items, keys[6]))
+        && (n <= 7 || deducted(before, after, items, keys[7]))
+        && (n <= 8 || deducted(before, after, items, keys[8]))
+        && (n <= 9 || deducted(before, after, items, keys[9]))
+        && (n <= 10 || deducted(before, after, items, keys[10]))
+        && (n <= 11 || deducted(before, after, items, keys[11]));
+    }
+    function reserved(id, items) {
+      return !exists(inventoryPath()) || (
+        getAfter(pointerPath()).data.order == id &&
+        exactDeduction(items, get(inventoryPath()).data.counts, getAfter(inventoryPath()).data.counts));
+    }
+    match /inventory100/available {
+      allow get: if true;
+      allow create: if admin() && request.resource.data.keys().hasOnly(['counts'])
+        && request.resource.data.counts is map;
+      allow update: if request.resource.data.keys().hasOnly(['counts'])
+        && request.resource.data.counts is map
+        && (admin() || newPurchase(getAfter(pointerPath()).data.order));
+    }
+    match /inventory100/reservation {
+      allow create, update: if request.resource.data.keys().hasOnly(['order'])
+        && newPurchase(request.resource.data.order);
+    }
     match /orders100/{id} {
       function valid(o) {
         return o.keys().hasOnly(['uid','email','recipient','phone','address','pin','method','items','paid','created','version','stage','lines','delivery','total'])
@@ -94,7 +143,7 @@ service cloud.firestore {
           && o.delivery is int && o.delivery in [0,49]
           && o.total is int && o.total > o.delivery && o.total <= 9007199254740991
           && ((o.delivery == 0 && o.total >= 999) || (o.delivery == 49 && o.total - 49 < 999))
-          && o.items.keys().hasOnly([
+          && (exists(inventoryPath()) || o.items.keys().hasOnly([
             "0:One size", "1:One size", "2:One size", "3:One size", "4:One size", "5:One size", "6:One size", "7:One size",
             "8:One size", "9:One size", "10:One size", "11:One size", "12:One size", "13:One size", "14:One size", "15:One size",
             "16:One size", "17:One size", "18:One size", "19:One size", "20:S", "20:M", "20:L", "20:XL",
@@ -128,7 +177,7 @@ service cloud.firestore {
             "80:One size", "81:One size", "82:One size", "83:One size", "84:One size", "85:One size", "86:One size", "87:One size",
             "88:One size", "89:One size", "90:One size", "91:One size", "92:One size", "93:One size", "94:One size", "95:One size",
             "96:One size", "97:One size", "98:One size", "99:One size"
-          ])
+          ]))
           && o.items.values().hasOnly([
             1, 2, 3, 4, 5, 6, 7, 8,
             9, 10, 11, 12, 13, 14, 15, 16,
@@ -145,7 +194,8 @@ service cloud.firestore {
             97, 98, 99
           ]);
       }
-      allow create: if request.auth != null && id.matches('[a-zA-Z0-9]{20}') && valid(request.resource.data);
+      allow create: if request.auth != null && id.matches('[a-zA-Z0-9]{20}') && valid(request.resource.data)
+        && reserved(id, request.resource.data.items);
       allow read: if admin() || (request.auth != null && resource.data.uid == request.auth.uid);
 
       // Only the owner can confirm payment or advance a shipment.

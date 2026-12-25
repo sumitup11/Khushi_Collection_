@@ -127,25 +127,28 @@ function render() {
    <h3>${p.name}</h3>
    <b>${money(p.price)}</b>
    <select id="s${p.id}" aria-label="Size">
-    ${sizes(p).map(s => `<option ${selected[p.id] === s ? "selected" : ""}>${s}</option>`).join("")}
+    ${sizes(p).map(s => `<option value="${s}" ${selected[p.id] === s ? "selected" : ""}>${s}</option>`).join("")}
    </select>
    <button onclick="add(${p.id})">🛍 Add to Bag</button>
+   <small class="availability" aria-live="polite"></small>
    <a class="enquiry" href="${enquiryLink(p, selected[p.id] || sizes(p)[0])}"
       target="_blank" rel="noopener noreferrer" aria-label="WhatsApp enquiry for ${p.code}">WhatsApp enquiry</a>
   </div>
  </article>`).join("") || "No matching products found.";
+    if (typeof syncCards === "function") syncCards();
 }
 
 $("grid").onchange = e => {
     if (!e.target.matches("select")) return;
     const id = e.target.id.slice(1);
     selected[id] = e.target.value;
+    updateCard(e.target);
     e.target.closest(".info").querySelector(".enquiry").href = enquiryLink(productById(id), selected[id]);
 };
 // Add to bag
 function add(id) {
     const key = id + ":" + $("s" + id).value;
-    if (bag[key] >= 99) return showBag();
+    if ((bag[key] || 0) >= Math.min(99, remaining(key))) return showBag();
     bag[key] = (bag[key] || 0) + 1;
     save();
     render();
@@ -183,7 +186,8 @@ function showBag() {
 
         const plus = document.createElement("button");
         plus.textContent = "+";
-        plus.disabled = qty >= 99;
+        plus.disabled = qty >= Math.min(99,remaining(key));
+        if (qty > remaining(key)) row.append(" · Available "+remaining(key));
         plus.setAttribute("aria-label", "Add one " + p.name);
         plus.onclick = () => {
             bag[key]++;
@@ -200,6 +204,11 @@ function showBag() {
 
     $("saving").textContent = fee ? "Add " + money(999-sum) + " for free shipping" : sum ? "Free shipping unlocked" : "";
     $("total").textContent = sum ? "Delivery " + money(fee) + " | Total " + money(sum + fee) : "Your shopping bag is empty.";
+    $("send").disabled = !canFill(bag);
+    if (!canFill(bag)) {
+        $("fallback").hidden=false;
+        $("fallback").textContent="Reduce or remove items that exceed available stock.";
+    }
     $("send").style.display = sum ? "inline-block" : "none";
 
     if (!$("cart").open) { $("cart").showModal(); }

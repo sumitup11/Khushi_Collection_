@@ -23,6 +23,19 @@
 </section>
 <p id="status" role="status">Checking access…</p>
 <div id="panel" hidden>
+<details style="margin:20px 0;padding:16px;border:1px solid #d8b6b6;border-radius:16px">
+<summary style="cursor:pointer;font-weight:bold">Stock management</summary>
+<form id="stockStart" hidden>
+<p>Start tracking once. Set a starting quantity for every size, then edit individual sizes. Use zero if you want to list stock one size at a time.</p>
+<label>Starting units per size<input id="initialQty" type="number" min="0" max="99999" required></label>
+<button>Start tracking</button></form>
+<form id="stockEdit" hidden>
+<label>Product<select id="stockProduct"></select></label>
+<label>Size<select id="stockSize"></select></label>
+<p id="currentQty"></p>
+<label>Units available<input id="stockQty" type="number" min="0" max="99999" required></label>
+<button>Save stock</button></form>
+<p role="status" id="stockMessage">Checking inventory…</p></details>
 <button id="refresh">Refresh</button>
 <p>Newest first · Search, filters and totals cover loaded orders.</p>
 <p>Browser totals are unverified. Check prices and payment before shipping. Totals exclude legacy estimates and invalid receipts.</p><div class="metrics">
@@ -63,6 +76,7 @@
 <script src="firebase-auth.js"></script>
 <script src="firestore.js"></script>
 <script src="backend.js"></script>
+<script src="stock.js"></script>
 <script src="admin.js"></script>
 
 </body>

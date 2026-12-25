@@ -142,6 +142,10 @@ form.onsubmit = async event => {
   const order = {...details, uid:user?.uid || "", email:user?.email || "",
     paid:false, stage:"Placed", created:serverTime()};
   if (!invoice(bag).total) return;
+  if (!canFill(bag)) {
+    $("feedback").textContent = "Stock changed. Please review your bag.";
+    return;
+  }
   const receipt = savePrices || !user ? snapshot(bag) : {items:{...bag},version:2};
   Object.assign(order,receipt);
   sending = true;
@@ -149,7 +153,7 @@ form.onsubmit = async event => {
   $("feedback").textContent = "Saving your order…";
   try {
     if (user) {
-      await db.runTransaction(async transaction => { transaction.set(ref,order); });
+      await placeWithStock(ref,order);
     } else {
       guestOrders.unshift({...receipt, paid:false, method:order.method, stage:"Placed", uid:"", id:ref.id, created:firebase.firestore.Timestamp.now()});
     }
@@ -164,7 +168,8 @@ form.onsubmit = async event => {
       (order.method === "cod" ? "\nCash on delivery" : "\nUPI · Unpaid");
     paymentOptions($("payment"), {...order,id:ref.id});
   } catch (error) {
-    if (user === auth.currentUser) $("feedback").textContent =
+    if (user === auth.currentUser) $("feedback").textContent = !error.code ? error.message :
+      !canFill(order.items) ? "Stock changed. Please review your bag." :
       "Order unconfirmed. Check My orders before retrying. " + error.code;
   } finally {
     sending = false;
