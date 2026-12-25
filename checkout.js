@@ -194,7 +194,10 @@ function showHistory(list) {
       if (stage === order.stage) step.setAttribute("aria-current","step");
       path.append(step);
     }
-    card.append(text,path);
+    card.append(text);
+    if (order.stage==="Cancelled") element(card,"strong","Cancelled");
+    else card.append(path);
+    customerActions(card,order);
     // Only local entries have simulation controls.
     if (!order.uid && order.stage !== "Delivered") {
       const test = document.createElement("button");
@@ -206,7 +209,7 @@ function showHistory(list) {
       };
       card.append(test);
     }
-    paymentOptions(card,order);
+    if (order.stage!=="Cancelled") paymentOptions(card,order);
     box.append(card);
   }
 }
@@ -217,7 +220,16 @@ $("historyBtn").onclick = () => {
   if (!user) return showHistory(guestOrders);
   if (guestOrders.length) showHistory(guestOrders);
   else $("records").textContent = "Loading orders…";
-  stopHistory = orders.where("uid","==",user.uid).onSnapshot({includeMetadataChanges:true}, snapshot => {
+  let currentList=null;
+  requestsAvailable=false;
+  myRequests.clear();
+  const stopActions=requests.where("uid","==",user.uid).onSnapshot({includeMetadataChanges:true},snap=>{
+    if(user!==auth.currentUser || !$("history").open || snap.metadata.fromCache || snap.metadata.hasPendingWrites)return;
+    requestsAvailable=true;
+    myRequests=new Map(snap.docs.map(doc=>[doc.id,doc.data()]));
+    if(currentList)showHistory(currentList);
+  },()=>{requestsAvailable=false;});
+  const stopOrders = orders.where("uid","==",user.uid).onSnapshot({includeMetadataChanges:true}, snapshot => {
     if (user !== auth.currentUser || snapshot.metadata.hasPendingWrites) return;
     if (snapshot.metadata.fromCache) {
       if (guestOrders.length) return;
@@ -226,12 +238,14 @@ $("historyBtn").onclick = () => {
     }
     const list = snapshot.docs.map(doc => ({...doc.data(),id:doc.id}));
     list.sort((a,b) => b.created.toMillis() - a.created.toMillis());
-    showHistory([...guestOrders,...list]);
+    currentList=[...guestOrders,...list];
+    showHistory(currentList);
   }, () => {
     if (user !== auth.currentUser) return;
     if (guestOrders.length) showHistory(guestOrders);
     else $("records").replaceChildren();
     $("records").append("Store history is unavailable.");
   });
+  stopHistory=()=>{stopOrders();stopActions();myRequests.clear();currentList=null;};
 };
 $("history").onclose = () => { if (stopHistory) stopHistory(); };

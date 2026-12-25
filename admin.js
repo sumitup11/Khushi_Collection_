@@ -4,9 +4,12 @@ document.getElementById('refresh').onclick = () => location.reload();
 
  const status=text=>$('status').textContent=text;
  const login=$('signin').querySelector('button');
+ let pending=new Set();
+ let stopRequests=()=>{};
  let generation=0, limit=25, orders=[], stop=()=>{};
  const ready=auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(()=>auth.setPersistence(firebase.auth.Auth.Persistence.NONE));
  function clear(){
+   pending.clear(); stopRequests(); $("requestList").replaceChildren();
    generation++; stop(); orders=[]; $('panel').hidden=true;
    $('results').replaceChildren();
    for(const id of ['number','paid','unpaid'])$(id).textContent='';
@@ -58,6 +61,8 @@ document.getElementById('refresh').onclick = () => location.reload();
    try { await checkAccess('admin'); }
    catch (err) { fail(err); return; }
    if (!current()) return;
+   stopRequests();
+   stopRequests=watchRequests(user,ids=>{if(current()){pending=ids;draw();}});
    stop=db.collection('orders100').orderBy('created','desc').limit(limit+1).onSnapshot({includeMetadataChanges:true},snap=>{
      if(!current()||snap.metadata.hasPendingWrites)return;
      if(snap.metadata.fromCache){latest=null;$('panel').hidden=true;$('results').replaceChildren();status('Connecting to the order server…');return}
@@ -83,7 +88,7 @@ document.getElementById('refresh').onclick = () => location.reload();
    let paid=0,unpaid=0;
    for(const doc of orders){
      const o=doc.data(), bill=orderBill(o), method=o.method.toUpperCase(), state=o.paid?'Paid':'Unpaid';
-     if(!bill.legacy && !bill.invalid){if(o.paid)paid+=bill.total;else unpaid+=bill.total;}
+     if(o.stage!=='Cancelled' && !bill.legacy && !bill.invalid){if(o.paid)paid+=bill.total;else unpaid+=bill.total;}
      if(filter && ![state,method,o.stage].includes(filter))continue;
      if(![doc.id,o.recipient,o.email,o.phone].join(' ').toLowerCase().includes(q))continue;
      const card=add(results,'div','','ticket'), top=add(card,'div','','ticketHead');
@@ -94,6 +99,11 @@ document.getElementById('refresh').onclick = () => location.reload();
      add(card,'p',orderSummary(o));
      if (bill.invalid) continue;
      const progress=add(card,'p','Shipping · '+o.stage);
+     if(pending.has(doc.id)){add(card,'p','Cancellation pending. Review the request before shipping.');continue;}
+     if(o.stage==='Cancelled') {
+       if(o.paid) add(card,'p','Check refund separately.');
+       continue;
+     }
      const next=stages[stages.indexOf(o.stage)+1];
      if(next){
        const advance=add(card,'button','Move to '+next,'advance');
@@ -104,7 +114,11 @@ document.getElementById('refresh').onclick = () => location.reload();
        advance.onclick=async()=>{
          if(!confirm('Move '+doc.id+' to '+next+'?'))return;
          advance.disabled=true;
-         try{await doc.ref.update({stage:next})}
+         try{
+           const patch={stage:next};
+           if(next==='Delivered' && await requestsEnabled())patch.deliveredAt=serverTime();
+           await doc.ref.update(patch);
+         }
          catch{status('Status update failed. Refresh and retry.');advance.disabled=false}
        };
      }

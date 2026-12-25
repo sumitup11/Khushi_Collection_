@@ -19,6 +19,7 @@ async function placeWithStock(ref, order) {
     if (err.code !== "permission-denied") throw err;
     supported = false;
   }
+  const track = supported && await requestsEnabled();
   return db.runTransaction(async tx => {
     const inventory = supported && await tx.get(stockDoc);
     if (inventory && inventory.exists) {
@@ -33,7 +34,7 @@ async function placeWithStock(ref, order) {
       tx.set(stockDoc,{counts:next});
       tx.set(stockLink,{order:ref.id});
     }
-    tx.set(ref,order);
+    tx.set(ref,track ? {...order,stockTracked:Boolean(inventory && inventory.exists)} : order);
   });
 }
 

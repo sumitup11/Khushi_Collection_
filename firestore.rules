@@ -128,9 +128,37 @@ service cloud.firestore {
       allow create, update: if request.resource.data.keys().hasOnly(['order'])
         && newPurchase(request.resource.data.order);
     }
+    match /shop100/requestsV1 { allow get: if request.auth != null; }
+    function cancelPath(id) {
+      return /databases/$(database)/documents/requests100/$("cancel_" + id);
+    }
+    match /requests100/{key} {
+      function eligible(r) {
+        let o = get(/databases/$(database)/documents/orders100/$(r.orderId)).data;
+        return o.uid == request.auth.uid && (
+          (key == "cancel_" + r.orderId && r.kind == "Cancellation" && o.stage in ["Placed","Packed"])
+          || (key == "return_" + r.orderId && r.kind in ["Refund","Exchange"]
+            && o.stage == "Delivered" && o.deliveredAt is timestamp
+            && request.time >= o.deliveredAt && request.time <= o.deliveredAt + duration.value(72,'h')));
+      }
+      function validRequest(r) {
+        return r.keys().hasOnly(['uid','orderId','created','kind','status'])
+          && r.uid == request.auth.uid && r.orderId.matches('[a-zA-Z0-9]{20}')
+          && r.status == "Pending" && r.created == request.time && eligible(r);
+      }
+      allow create: if request.auth != null && validRequest(request.resource.data);
+      allow read: if admin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow update: if admin() && resource.data.status == "Pending"
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','reviewedAt'])
+        && request.resource.data.reviewedAt == request.time
+        && request.resource.data.status in ["Approved","Rejected"]
+        && (resource.data.kind != "Cancellation" || request.resource.data.status == "Rejected"
+          || getAfter(/databases/$(database)/documents/orders100/$(resource.data.orderId)).data.stage == "Cancelled");
+    }
     match /orders100/{id} {
       function valid(o) {
-        return o.keys().hasOnly(['uid','email','recipient','phone','address','pin','method','items','paid','created','version','stage','lines','delivery','total'])
+        return o.keys().hasOnly(['uid','email','recipient','phone','address','pin','method','items','paid','created','version','stage','lines','delivery','total','stockTracked'])
+          && o.stockTracked == exists(inventoryPath())
           && o.uid == request.auth.uid && o.email == request.auth.token.email
           && o.recipient is string && o.recipient.size() > 0 && o.recipient.size() <= 80
           && o.phone.matches('[6-9][0-9]{9}') && o.pin.matches('[1-9][0-9]{5}')
@@ -201,10 +229,18 @@ service cloud.firestore {
       // Only the owner can confirm payment or advance a shipment.
       function validChange(before, after) {
         let next = {'Placed':'Packed','Packed':'Shipped','Shipped':'Delivered','Delivered':'Delivered'};
-        return after.diff(before).affectedKeys().hasOnly(['paid','stage'])
-          && after.paid is bool
-          && (after.stage == before.stage || after.stage == next[before.stage])
-          && (after.stage != 'Delivered' || after.paid);
+        let path = cancelPath(id);
+        return before.stage != 'Cancelled' && (
+          (after.stage == 'Cancelled' && before.stage in ['Placed','Packed']
+            && after.diff(before).affectedKeys().hasOnly(['stage'])
+            && get(path).data.status == 'Pending' && getAfter(path).data.status == 'Approved')
+          || (after.stage != 'Cancelled' && after.paid is bool
+            && (!exists(path) || get(path).data.status != 'Pending')
+            && (after.stage == before.stage || after.stage == next[before.stage])
+            && (after.stage == 'Delivered'
+              ? (before.stage == 'Shipped' && after.paid && after.deliveredAt == request.time
+                && after.diff(before).affectedKeys().hasOnly(['paid','stage','deliveredAt']))
+              : after.diff(before).affectedKeys().hasOnly(['paid','stage']))));
       }
       allow update: if admin() && validChange(resource.data, request.resource.data);
       allow delete: if false;
