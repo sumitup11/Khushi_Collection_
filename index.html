@@ -13,6 +13,14 @@
         border-block: 1px solid #ffdda055; }
     #returns h3 { font: bold 1.4rem Georgia, serif; margin-bottom: .5rem; }
     #returns p { color: #fff7f1; }
+    .info .enquiry {
+        display: flex; justify-content: center; align-items: center; min-height: 44px;
+        margin-top: 8px; padding: 6px; border: 1px solid currentColor; border-radius: 12px;
+        font: 600 14px/1.3 Arial, sans-serif; text-decoration: none; text-align: center;
+        color: #096542; background: #effbf4;
+    }
+    .dark .info .enquiry { background: #12382c; color: #aff2ce; }
+    .info .enquiry:hover, .info .enquiry:focus-visible { text-decoration: underline; }
 </style>
 </head>
 
@@ -124,7 +132,7 @@
         <address>
             Suraksha Vihar<br>
             <a href="tel:+919368187066">Call +91 93681 87066</a> ·
-            <a href="https://wa.me/919368187066" target="_blank" rel="noopener noreferrer">WhatsApp</a><br>
+            <a id="storeWhatsApp" href="https://wa.me/919368187066" target="_blank" rel="noopener noreferrer">WhatsApp</a><br>
             <a href="mailto:khushisharma3306@gmail.com">khushisharma3306@gmail.com</a>
         </address>
         <div id="returns">
@@ -140,7 +148,7 @@
 
     <script src="products.js?v=stable1"></script>
     <script src="bill.js?v=receipt3"></script>
-    <script src="khushi.js?v=stable1"></script>
+    <script src="khushi.js?v=enquiry1"></script>
     <script src="gallery.js?v=stable1"></script>
 </div>
 <dialog open id="account" aria-labelledby="accountTitle">

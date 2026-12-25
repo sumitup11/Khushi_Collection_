@@ -75,6 +75,19 @@ $("galleryGrid").innerHTML = products
     .map(p => `<img tabindex="0" role="button" loading="lazy" alt="${p.name}" onclick="openGallery(${p.id})" src="${p.photos[0]}">`)
     .join("");
 
+// Use the same WhatsApp number as the contact section.
+function enquiryLink(product, size) {
+    const message = [
+        "Hello Khushi Collection,",
+        "I am interested in " + product.name + ".",
+        "Product code: " + product.code,
+        "Size: " + size,
+        "Price: " + money(product.price),
+        "Is this available?"
+    ].join("\n");
+    return $("storeWhatsApp").href + "?text=" + encodeURIComponent(message);
+}
+
 // Show products
 function toggleWishlist() {
     only = !only;
@@ -117,12 +130,17 @@ function render() {
     ${sizes(p).map(s => `<option ${selected[p.id] === s ? "selected" : ""}>${s}</option>`).join("")}
    </select>
    <button onclick="add(${p.id})">🛍 Add to Bag</button>
+   <a class="enquiry" href="${enquiryLink(p, selected[p.id] || sizes(p)[0])}"
+      target="_blank" rel="noopener noreferrer" aria-label="WhatsApp enquiry for ${p.code}">WhatsApp enquiry</a>
   </div>
  </article>`).join("") || "No matching products found.";
 }
 
 $("grid").onchange = e => {
-    if (e.target.matches("select")) selected[e.target.id.slice(1)] = e.target.value;
+    if (!e.target.matches("select")) return;
+    const id = e.target.id.slice(1);
+    selected[id] = e.target.value;
+    e.target.closest(".info").querySelector(".enquiry").href = enquiryLink(productById(id), selected[id]);
 };
 // Add to bag
 function add(id) {
