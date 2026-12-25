@@ -1,0 +1,157 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      allow get: if owner();
+      allow create, update: if owner()
+        && request.resource.data.keys().hasOnly(['name'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60;
+    }
+    function admin() {
+      return request.auth != null && request.auth.uid == 'rUlWww42G8QYBM9iPs3QFwBqtoT2';
+    }
+    // Non-order path for checking checkout readiness without writing customer data.
+    match /checkoutStatus/readyV1 {
+      allow get: if request.auth != null;
+    }
+    // Preserve access for the previous 50-product checkout.
+    match /orders/{id} {
+      function valid(o) {
+        return o.keys().hasOnly(['uid','email','recipient','phone','address','pin','method','items','paid','created','version'])
+          && o.uid == request.auth.uid && o.email == request.auth.token.email
+          && o.recipient is string && o.recipient.size() > 0 && o.recipient.size() <= 80
+          && o.phone.matches('[6-9][0-9]{9}') && o.pin.matches('[1-9][0-9]{5}')
+          && o.address is string && o.address.size() >= 10 && o.address.size() <= 350
+          && o.method in ['upi','cod'] && o.paid == false
+          && o.created == request.time && o.version == 1
+          && o.items is map && o.items.size() > 0
+          && o.items.keys().hasOnly([
+            "0:One size", "1:One size", "2:One size", "3:One size", "4:One size", "5:One size", "6:One size", "7:One size",
+            "8:One size", "9:One size", "10:S", "10:M", "10:L", "10:XL", "10:XXL", "11:S",
+            "11:M", "11:L", "11:XL", "11:XXL", "12:S", "12:M", "12:L", "12:XL",
+            "12:XXL", "13:S", "13:M", "13:L", "13:XL", "13:XXL", "14:S", "14:M",
+            "14:L", "14:XL", "14:XXL", "15:S", "15:M", "15:L", "15:XL", "15:XXL",
+            "16:S", "16:M", "16:L", "16:XL", "16:XXL", "17:S", "17:M", "17:L",
+            "17:XL", "17:XXL", "18:S", "18:M", "18:L", "18:XL", "18:XXL", "19:S",
+            "19:M", "19:L", "19:XL", "19:XXL", "20:S", "20:M", "20:L", "20:XL",
+            "20:XXL", "21:S", "21:M", "21:L", "21:XL", "21:XXL", "22:S", "22:M",
+            "22:L", "22:XL", "22:XXL", "23:S", "23:M", "23:L", "23:XL", "23:XXL",
+            "24:S", "24:M", "24:L", "24:XL", "24:XXL", "25:S", "25:M", "25:L",
+            "25:XL", "25:XXL", "26:S", "26:M", "26:L", "26:XL", "26:XXL", "27:S",
+            "27:M", "27:L", "27:XL", "27:XXL", "28:S", "28:M", "28:L", "28:XL",
+            "28:XXL", "29:S", "29:M", "29:L", "29:XL", "29:XXL", "30:One size", "31:One size",
+            "32:One size", "33:One size", "34:One size", "35:One size", "36:One size", "37:One size", "38:One size", "39:One size",
+            "40:One size", "41:One size", "42:One size", "43:One size", "44:One size", "45:One size", "46:One size", "47:One size",
+            "48:One size", "49:One size"
+          ])
+          && o.items.values().hasOnly([
+            1, 2, 3, 4, 5, 6, 7, 8,
+            9, 10, 11, 12, 13, 14, 15, 16,
+            17, 18, 19, 20, 21, 22, 23, 24,
+            25, 26, 27, 28, 29, 30, 31, 32,
+            33, 34, 35, 36, 37, 38, 39, 40,
+            41, 42, 43, 44, 45, 46, 47, 48,
+            49, 50, 51, 52, 53, 54, 55, 56,
+            57, 58, 59, 60, 61, 62, 63, 64,
+            65, 66, 67, 68, 69, 70, 71, 72,
+            73, 74, 75, 76, 77, 78, 79, 80,
+            81, 82, 83, 84, 85, 86, 87, 88,
+            89, 90, 91, 92, 93, 94, 95, 96,
+            97, 98, 99
+          ]);
+      }
+      allow create: if request.auth != null && id.matches('[a-zA-Z0-9]{20}') && valid(request.resource.data);
+      allow read: if admin();
+      allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid'])
+        && request.resource.data.paid is bool;
+    }
+
+    // The dashboard checks this permission before reading orders.
+    match /shop100/admin { allow get: if admin(); }
+    match /shop100/ready { allow get: if request.auth != null; }
+    // The checkout requires shop100/private to stay unreadable, even for the owner.
+    match /shop100/private { allow read, write: if false; }
+
+    // Customers may query only their own orders using a uid equality filter.
+    match /orders100/{id} {
+      function valid(o) {
+        return o.keys().hasOnly(['uid','email','recipient','phone','address','pin','method','items','paid','created','version','stage'])
+          && o.uid == request.auth.uid && o.email == request.auth.token.email
+          && o.recipient is string && o.recipient.size() > 0 && o.recipient.size() <= 80
+          && o.phone.matches('[6-9][0-9]{9}') && o.pin.matches('[1-9][0-9]{5}')
+          && o.address is string && o.address.size() >= 10 && o.address.size() <= 350
+          && o.method in ['upi','cod'] && o.paid == false
+          && o.created == request.time && o.version == 2 && o.stage == 'Placed'
+          && o.items is map && o.items.size() > 0
+          && o.items.keys().hasOnly([
+            "0:One size", "1:One size", "2:One size", "3:One size", "4:One size", "5:One size", "6:One size", "7:One size",
+            "8:One size", "9:One size", "10:One size", "11:One size", "12:One size", "13:One size", "14:One size", "15:One size",
+            "16:One size", "17:One size", "18:One size", "19:One size", "20:S", "20:M", "20:L", "20:XL",
+            "20:XXL", "21:S", "21:M", "21:L", "21:XL", "21:XXL", "22:S", "22:M",
+            "22:L", "22:XL", "22:XXL", "23:S", "23:M", "23:L", "23:XL", "23:XXL",
+            "24:S", "24:M", "24:L", "24:XL", "24:XXL", "25:S", "25:M", "25:L",
+            "25:XL", "25:XXL", "26:S", "26:M", "26:L", "26:XL", "26:XXL", "27:S",
+            "27:M", "27:L", "27:XL", "27:XXL", "28:S", "28:M", "28:L", "28:XL",
+            "28:XXL", "29:S", "29:M", "29:L", "29:XL", "29:XXL", "30:S", "30:M",
+            "30:L", "30:XL", "30:XXL", "31:S", "31:M", "31:L", "31:XL", "31:XXL",
+            "32:S", "32:M", "32:L", "32:XL", "32:XXL", "33:S", "33:M", "33:L",
+            "33:XL", "33:XXL", "34:S", "34:M", "34:L", "34:XL", "34:XXL", "35:S",
+            "35:M", "35:L", "35:XL", "35:XXL", "36:S", "36:M", "36:L", "36:XL",
+            "36:XXL", "37:S", "37:M", "37:L", "37:XL", "37:XXL", "38:S", "38:M",
+            "38:L", "38:XL", "38:XXL", "39:S", "39:M", "39:L", "39:XL", "39:XXL",
+            "40:S", "40:M", "40:L", "40:XL", "40:XXL", "41:S", "41:M", "41:L",
+            "41:XL", "41:XXL", "42:S", "42:M", "42:L", "42:XL", "42:XXL", "43:S",
+            "43:M", "43:L", "43:XL", "43:XXL", "44:S", "44:M", "44:L", "44:XL",
+            "44:XXL", "45:S", "45:M", "45:L", "45:XL", "45:XXL", "46:S", "46:M",
+            "46:L", "46:XL", "46:XXL", "47:S", "47:M", "47:L", "47:XL", "47:XXL",
+            "48:S", "48:M", "48:L", "48:XL", "48:XXL", "49:S", "49:M", "49:L",
+            "49:XL", "49:XXL", "50:S", "50:M", "50:L", "50:XL", "50:XXL", "51:S",
+            "51:M", "51:L", "51:XL", "51:XXL", "52:S", "52:M", "52:L", "52:XL",
+            "52:XXL", "53:S", "53:M", "53:L", "53:XL", "53:XXL", "54:S", "54:M",
+            "54:L", "54:XL", "54:XXL", "55:S", "55:M", "55:L", "55:XL", "55:XXL",
+            "56:S", "56:M", "56:L", "56:XL", "56:XXL", "57:S", "57:M", "57:L",
+            "57:XL", "57:XXL", "58:S", "58:M", "58:L", "58:XL", "58:XXL", "59:S",
+            "59:M", "59:L", "59:XL", "59:XXL", "60:One size", "61:One size", "62:One size", "63:One size",
+            "64:One size", "65:One size", "66:One size", "67:One size", "68:One size", "69:One size", "70:One size", "71:One size",
+            "72:One size", "73:One size", "74:One size", "75:One size", "76:One size", "77:One size", "78:One size", "79:One size",
+            "80:One size", "81:One size", "82:One size", "83:One size", "84:One size", "85:One size", "86:One size", "87:One size",
+            "88:One size", "89:One size", "90:One size", "91:One size", "92:One size", "93:One size", "94:One size", "95:One size",
+            "96:One size", "97:One size", "98:One size", "99:One size"
+          ])
+          && o.items.values().hasOnly([
+            1, 2, 3, 4, 5, 6, 7, 8,
+            9, 10, 11, 12, 13, 14, 15, 16,
+            17, 18, 19, 20, 21, 22, 23, 24,
+            25, 26, 27, 28, 29, 30, 31, 32,
+            33, 34, 35, 36, 37, 38, 39, 40,
+            41, 42, 43, 44, 45, 46, 47, 48,
+            49, 50, 51, 52, 53, 54, 55, 56,
+            57, 58, 59, 60, 61, 62, 63, 64,
+            65, 66, 67, 68, 69, 70, 71, 72,
+            73, 74, 75, 76, 77, 78, 79, 80,
+            81, 82, 83, 84, 85, 86, 87, 88,
+            89, 90, 91, 92, 93, 94, 95, 96,
+            97, 98, 99
+          ]);
+      }
+      allow create: if request.auth != null && id.matches('[a-zA-Z0-9]{20}') && valid(request.resource.data);
+      allow read: if admin() || (request.auth != null && resource.data.uid == request.auth.uid);
+
+      // Only the owner can confirm payment or advance a shipment.
+      function validChange(before, after) {
+        let next = {'Placed':'Packed','Packed':'Shipped','Shipped':'Delivered','Delivered':'Delivered'};
+        return after.diff(before).affectedKeys().hasOnly(['paid','stage'])
+          && after.paid is bool
+          && (after.stage == before.stage || after.stage == next[before.stage])
+          && (after.stage != 'Delivered' || after.paid);
+      }
+      allow update: if admin() && validChange(resource.data, request.resource.data);
+      allow delete: if false;
+    }
+  }
+}
