@@ -78,16 +78,22 @@ service cloud.firestore {
     match /shop100/private { allow read, write: if false; }
 
     // Customers may query only their own orders using a uid equality filter.
+    match /shop100/snapshotsV3 { allow get: if request.auth != null; }
     match /orders100/{id} {
       function valid(o) {
-        return o.keys().hasOnly(['uid','email','recipient','phone','address','pin','method','items','paid','created','version','stage'])
+        return o.keys().hasOnly(['uid','email','recipient','phone','address','pin','method','items','paid','created','version','stage','lines','delivery','total'])
           && o.uid == request.auth.uid && o.email == request.auth.token.email
           && o.recipient is string && o.recipient.size() > 0 && o.recipient.size() <= 80
           && o.phone.matches('[6-9][0-9]{9}') && o.pin.matches('[1-9][0-9]{5}')
           && o.address is string && o.address.size() >= 10 && o.address.size() <= 350
           && o.method in ['upi','cod'] && o.paid == false
-          && o.created == request.time && o.version == 2 && o.stage == 'Placed'
+          && o.created == request.time && o.version == 3 && o.stage == 'Placed'
           && o.items is map && o.items.size() > 0
+          // Browser amounts are untrusted. The owner must verify prices and payment.
+          && o.lines is list && o.lines.size() == o.items.size()
+          && o.delivery is int && o.delivery in [0,49]
+          && o.total is int && o.total > o.delivery && o.total <= 9007199254740991
+          && ((o.delivery == 0 && o.total >= 999) || (o.delivery == 49 && o.total - 49 < 999))
           && o.items.keys().hasOnly([
             "0:One size", "1:One size", "2:One size", "3:One size", "4:One size", "5:One size", "6:One size", "7:One size",
             "8:One size", "9:One size", "10:One size", "11:One size", "12:One size", "13:One size", "14:One size", "15:One size",

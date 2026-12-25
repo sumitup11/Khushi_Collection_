@@ -27,7 +27,7 @@ $("preview").onclick = () => {
 
 function paymentOptions(box, order) {
   if (order.paid || order.method !== "upi") return;
-  const total = invoice(order.items).total;
+  const total = orderBill(order).total;
   if (total === null) return;
   const info = document.createElement("p");
   box.append(info);
@@ -54,6 +54,17 @@ function paymentOptions(box, order) {
 $("backShop").onclick = () => checkout.close();
 checkout.oncancel = e => { if (sending) e.preventDefault(); };
 
+let savePrices = true;
+async function supportsSnapshots() {
+  try {
+    await db.doc("shop100/snapshotsV3").get({source:"server"});
+    return true;
+  } catch (error) {
+    if (error.code === "permission-denied") return false;
+    throw error;
+  }
+}
+
 $("send").onclick = async () => {
   const user = auth.currentUser;
   $("send").disabled = true;
@@ -61,6 +72,7 @@ $("send").onclick = async () => {
   $("fallback").hidden = true;
   try {
     if (user) await checkAccess("ready");
+    savePrices = !user || await supportsSnapshots();
     if (auth.currentUser !== user || !$("cart").open || !invoice(bag).total) return;
     $("cart").close();
     checkout.showModal();
@@ -69,7 +81,8 @@ $("send").onclick = async () => {
     $("feedback").textContent = "";
     $("checkoutTitle").textContent = user ? "Delivery details" : "Use sample details";
     const bill = invoice(bag);
-    $("summary").textContent = orderSummary({items:bag});
+    $("summary").textContent = orderSummary({items:bag}) +
+      (savePrices ? "" : "\nOriginal prices cannot be saved yet. Keep a copy of this total.");
     $("place").textContent = (user ? "Place order · " : "Try checkout · ") + money(bill.total);
     form.elements.method.options[1].textContent =
       settings.paymentsEnabled && user && !settings.useEmulator ? "UPI" : "UPI (no transfer)";
@@ -102,7 +115,7 @@ $("send").onclick = async () => {
       saveLocal.onclick = () => {
         if (saveLocal.disabled || auth.currentUser !== user) return;
         saveLocal.disabled = true;
-        guestOrders.unshift({items:{...bag},paid:false,method:"cod",stage:"Placed",uid:"",
+        guestOrders.unshift({...snapshot(bag),paid:false,method:"cod",stage:"Placed",uid:"",
           id:"Local-"+orders.doc().id,created:firebase.firestore.Timestamp.now()});
         checkout.close();
         $("historyBtn").click();
@@ -127,8 +140,10 @@ form.onsubmit = async event => {
   }
   const ref = orders.doc();
   const order = {...details, uid:user?.uid || "", email:user?.email || "",
-    items:{...bag}, paid:false, stage:"Placed", version:2, created:serverTime()};
-  if (!invoice(order.items).total) return;
+    paid:false, stage:"Placed", created:serverTime()};
+  if (!invoice(bag).total) return;
+  const receipt = savePrices || !user ? snapshot(bag) : {items:{...bag},version:2};
+  Object.assign(order,receipt);
   sending = true;
   $("place").disabled = $("backShop").disabled = true;
   $("feedback").textContent = "Saving your order…";
@@ -136,7 +151,7 @@ form.onsubmit = async event => {
     if (user) {
       await db.runTransaction(async transaction => { transaction.set(ref,order); });
     } else {
-      guestOrders.unshift({items:order.items, paid:false, method:order.method, stage:"Placed", uid:"", id:ref.id, created:firebase.firestore.Timestamp.now()});
+      guestOrders.unshift({...receipt, paid:false, method:order.method, stage:"Placed", uid:"", id:ref.id, created:firebase.firestore.Timestamp.now()});
     }
     if (auth.currentUser !== user) return;
     bag = {};
